@@ -1,0 +1,578 @@
+{
+  "disclaimer": "ĐÂY LÀ KẾT QUẢ ĐÁNH GIÁ MÔ PHỎNG / KIỂM THỬ BỘ CHẤM ĐIỂM BENCHMARK OFFLINE. DỮ LIỆU ĐƯỢC CHẤM LÀ DỮ LIỆU GIẢ LẬP, KHÔNG PHẢI KẾT QUẢ CHẤT LƯỢNG CỦA MÔ HÌNH AI THẬT.",
+  "summary": {
+    "total_ground_truth_items": 36,
+    "total_predictions_provided": 36,
+    "scored_items_count": 24,
+    "excluded_items_count": 12,
+    "exclusions_breakdown": {
+      "excluded_needs_human_review": 12,
+      "missing_in_predictions": 0,
+      "invalid_sentiment_prediction": 0,
+      "invalid_topic_prediction": 0
+    },
+    "data_integrity": {
+      "missing_ids_count": 0,
+      "missing_item_ids": [],
+      "extra_ids_count": 0,
+      "extra_item_ids": [],
+      "invalid_prediction_records_count": 0,
+      "invalid_prediction_records": []
+    }
+  },
+  "sentiment_evaluation": {
+    "task_name": "Sentiment Classification",
+    "total_evaluated_samples": 24,
+    "correct_predictions": 24,
+    "overall_accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_metrics": {
+      "Negative": {
+        "class_name": "Negative",
+        "support": 7,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "Neutral": {
+        "class_name": "Neutral",
+        "support": 11,
+        "true_positives": 11,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "Positive": {
+        "class_name": "Positive",
+        "support": 6,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    },
+    "confusion_matrix": {
+      "Negative": {
+        "Negative": 7,
+        "Neutral": 0,
+        "Positive": 0
+      },
+      "Neutral": {
+        "Negative": 0,
+        "Neutral": 11,
+        "Positive": 0
+      },
+      "Positive": {
+        "Negative": 0,
+        "Neutral": 0,
+        "Positive": 6
+      }
+    }
+  },
+  "topic_evaluation": {
+    "task_name": "Topic Classification",
+    "total_evaluated_samples": 24,
+    "correct_predictions": 24,
+    "overall_accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_metrics": {
+      "Chất lượng đào tạo": {
+        "class_name": "Chất lượng đào tạo",
+        "support": 3,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "Cơ sở vật chất": {
+        "class_name": "Cơ sở vật chất",
+        "support": 3,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "Học phí và học bổng": {
+        "class_name": "Học phí và học bổng",
+        "support": 3,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "Khác": {
+        "class_name": "Khác",
+        "support": 9,
+        "true_positives": 9,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "Trải nghiệm sinh viên": {
+        "class_name": "Trải nghiệm sinh viên",
+        "support": 3,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "Tuyển sinh": {
+        "class_name": "Tuyển sinh",
+        "support": 3,
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    },
+    "confusion_matrix": {
+      "Chất lượng đào tạo": {
+        "Chất lượng đào tạo": 3,
+        "Cơ sở vật chất": 0,
+        "Học phí và học bổng": 0,
+        "Khác": 0,
+        "Trải nghiệm sinh viên": 0,
+        "Tuyển sinh": 0
+      },
+      "Cơ sở vật chất": {
+        "Chất lượng đào tạo": 0,
+        "Cơ sở vật chất": 3,
+        "Học phí và học bổng": 0,
+        "Khác": 0,
+        "Trải nghiệm sinh viên": 0,
+        "Tuyển sinh": 0
+      },
+      "Học phí và học bổng": {
+        "Chất lượng đào tạo": 0,
+        "Cơ sở vật chất": 0,
+        "Học phí và học bổng": 3,
+        "Khác": 0,
+        "Trải nghiệm sinh viên": 0,
+        "Tuyển sinh": 0
+      },
+      "Khác": {
+        "Chất lượng đào tạo": 0,
+        "Cơ sở vật chất": 0,
+        "Học phí và học bổng": 0,
+        "Khác": 9,
+        "Trải nghiệm sinh viên": 0,
+        "Tuyển sinh": 0
+      },
+      "Trải nghiệm sinh viên": {
+        "Chất lượng đào tạo": 0,
+        "Cơ sở vật chất": 0,
+        "Học phí và học bổng": 0,
+        "Khác": 0,
+        "Trải nghiệm sinh viên": 3,
+        "Tuyển sinh": 0
+      },
+      "Tuyển sinh": {
+        "Chất lượng đào tạo": 0,
+        "Cơ sở vật chất": 0,
+        "Học phí và học bổng": 0,
+        "Khác": 0,
+        "Trải nghiệm sinh viên": 0,
+        "Tuyển sinh": 3
+      }
+    }
+  },
+  "item_level_audit": [
+    {
+      "item_id": "BM_001",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Positive",
+      "predicted_sentiment": "Positive",
+      "sentiment_correct": true,
+      "expected_topic": "Tuyển sinh",
+      "predicted_topic": "Tuyển sinh",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_002",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Negative",
+      "predicted_sentiment": "Negative",
+      "sentiment_correct": true,
+      "expected_topic": "Tuyển sinh",
+      "predicted_topic": "Tuyển sinh",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_003",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Tuyển sinh",
+      "predicted_topic": "Tuyển sinh",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_004",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Positive",
+      "predicted_sentiment": "Positive",
+      "sentiment_correct": true,
+      "expected_topic": "Học phí và học bổng",
+      "predicted_topic": "Học phí và học bổng",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_005",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Negative",
+      "predicted_sentiment": "Negative",
+      "sentiment_correct": true,
+      "expected_topic": "Học phí và học bổng",
+      "predicted_topic": "Học phí và học bổng",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_006",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Học phí và học bổng",
+      "predicted_topic": "Học phí và học bổng",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_007",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Positive",
+      "predicted_sentiment": "Positive",
+      "sentiment_correct": true,
+      "expected_topic": "Chất lượng đào tạo",
+      "predicted_topic": "Chất lượng đào tạo",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_008",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Negative",
+      "predicted_sentiment": "Negative",
+      "sentiment_correct": true,
+      "expected_topic": "Chất lượng đào tạo",
+      "predicted_topic": "Chất lượng đào tạo",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_009",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Chất lượng đào tạo",
+      "predicted_topic": "Chất lượng đào tạo",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_010",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Positive",
+      "predicted_sentiment": "Positive",
+      "sentiment_correct": true,
+      "expected_topic": "Cơ sở vật chất",
+      "predicted_topic": "Cơ sở vật chất",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_011",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Negative",
+      "predicted_sentiment": "Negative",
+      "sentiment_correct": true,
+      "expected_topic": "Cơ sở vật chất",
+      "predicted_topic": "Cơ sở vật chất",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_012",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Cơ sở vật chất",
+      "predicted_topic": "Cơ sở vật chất",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_013",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Positive",
+      "predicted_sentiment": "Positive",
+      "sentiment_correct": true,
+      "expected_topic": "Trải nghiệm sinh viên",
+      "predicted_topic": "Trải nghiệm sinh viên",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_014",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Negative",
+      "predicted_sentiment": "Negative",
+      "sentiment_correct": true,
+      "expected_topic": "Trải nghiệm sinh viên",
+      "predicted_topic": "Trải nghiệm sinh viên",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_015",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Trải nghiệm sinh viên",
+      "predicted_topic": "Trải nghiệm sinh viên",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_016",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Positive",
+      "predicted_sentiment": "Positive",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_017",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Negative",
+      "predicted_sentiment": "Negative",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_018",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_019",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Negative",
+      "expected_topic": "Cơ sở vật chất",
+      "predicted_sentiment": "Negative",
+      "predicted_topic": "Học phí và học bổng"
+    },
+    {
+      "item_id": "BM_020",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Neutral",
+      "expected_topic": "Chất lượng đào tạo",
+      "predicted_sentiment": "Positive",
+      "predicted_topic": "Chất lượng đào tạo"
+    },
+    {
+      "item_id": "BM_021",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Neutral",
+      "expected_topic": "Khác",
+      "predicted_sentiment": "Positive",
+      "predicted_topic": "Cơ sở vật chất"
+    },
+    {
+      "item_id": "BM_022",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Negative",
+      "expected_topic": "Chất lượng đào tạo",
+      "predicted_sentiment": "Negative",
+      "predicted_topic": "Học phí và học bổng"
+    },
+    {
+      "item_id": "BM_023",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Neutral",
+      "expected_topic": "Khác",
+      "predicted_sentiment": "Neutral",
+      "predicted_topic": "Chất lượng đào tạo"
+    },
+    {
+      "item_id": "BM_024",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Negative",
+      "expected_topic": "Tuyển sinh",
+      "predicted_sentiment": "Negative",
+      "predicted_topic": "Chất lượng đào tạo"
+    },
+    {
+      "item_id": "BM_025",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Neutral",
+      "expected_topic": "Khác",
+      "predicted_sentiment": "Neutral",
+      "predicted_topic": "Khác"
+    },
+    {
+      "item_id": "BM_026",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Neutral",
+      "expected_topic": "Khác",
+      "predicted_sentiment": "Positive",
+      "predicted_topic": "Khác"
+    },
+    {
+      "item_id": "BM_027",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Positive",
+      "expected_topic": "Chất lượng đào tạo",
+      "predicted_sentiment": "Positive",
+      "predicted_topic": "Chất lượng đào tạo"
+    },
+    {
+      "item_id": "BM_028",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Neutral",
+      "expected_topic": "Khác",
+      "predicted_sentiment": "Neutral",
+      "predicted_topic": "Khác"
+    },
+    {
+      "item_id": "BM_029",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Positive",
+      "expected_topic": "Khác",
+      "predicted_sentiment": "Positive",
+      "predicted_topic": "Khác"
+    },
+    {
+      "item_id": "BM_030",
+      "status": "excluded",
+      "reason": "needs_human_review",
+      "expected_sentiment": "Positive",
+      "expected_topic": "Học phí và học bổng",
+      "predicted_sentiment": "Positive",
+      "predicted_topic": "Học phí và học bổng"
+    },
+    {
+      "item_id": "BM_031",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_032",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_033",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_034",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_035",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Neutral",
+      "predicted_sentiment": "Neutral",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    },
+    {
+      "item_id": "BM_036",
+      "status": "scored",
+      "reason": null,
+      "expected_sentiment": "Negative",
+      "predicted_sentiment": "Negative",
+      "sentiment_correct": true,
+      "expected_topic": "Khác",
+      "predicted_topic": "Khác",
+      "topic_correct": true
+    }
+  ]
+}

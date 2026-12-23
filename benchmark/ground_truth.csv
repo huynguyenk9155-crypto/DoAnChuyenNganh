@@ -1,0 +1,37 @@
+item_id,expected_sentiment,expected_topic,needs_human_review,scenario_category,notes
+BM_001,Positive,Tuyển sinh,False,clear,Khen ngợi dịch vụ tư vấn tuyển sinh rõ ràng
+BM_002,Negative,Tuyển sinh,False,clear,Phàn nàn thông tin điểm chuẩn và đường dây nóng tuyển sinh
+BM_003,Neutral,Tuyển sinh,False,clear,Hỏi thông tin hạn nộp hồ sơ xét tuyển
+BM_004,Positive,Học phí và học bổng,False,clear,Khen ngợi chính sách học bổng kịp thời và công bằng
+BM_005,Negative,Học phí và học bổng,False,clear,Bức xúc về việc tăng học phí không báo trước
+BM_006,Neutral,Học phí và học bổng,False,clear,Hỏi thời hạn nộp học phí và tài khoản phòng tài vụ
+BM_007,Positive,Chất lượng đào tạo,False,clear,Đánh giá cao năng lực và tâm huyết giảng viên CNTT
+BM_008,Negative,Chất lượng đào tạo,False,clear,Chê chương trình nặng lý thuyết và cách dạy đọc slide
+BM_009,Neutral,Chất lượng đào tạo,False,clear,Hỏi giáo trình môn học Trí tuệ nhân tạo
+BM_010,Positive,Cơ sở vật chất,False,clear,Khen thư viện và cấu hình máy tính phòng lab
+BM_011,Negative,Cơ sở vật chất,False,clear,Phản ánh nhà vệ sinh và thang máy hỏng
+BM_012,Neutral,Cơ sở vật chất,False,clear,Hỏi thời gian mở cửa khuôn viên gửi xe
+BM_013,Positive,Trải nghiệm sinh viên,False,clear,Khen hoạt động CLB và sự kiện chào tân sinh viên
+BM_014,Negative,Trải nghiệm sinh viên,False,clear,Bức xúc cách làm việc của đoàn hội và điểm rèn luyện
+BM_015,Neutral,Trải nghiệm sinh viên,False,clear,Xin link đăng ký tham gia CLB sinh viên
+BM_016,Positive,Khác,False,clear,Chúc mừng kỷ niệm thành lập trường
+BM_017,Negative,Khác,False,clear,Góp ý về lịch học xếp bất hợp lý
+BM_018,Neutral,Khác,False,clear,Hỏi giờ làm việc của văn phòng một cửa
+BM_019,Negative,Cơ sở vật chất,True,ambiguous,Châm biếm mỉa mai; giao thoa giữa Học phí và Cơ sở vật chất
+BM_020,Neutral,Chất lượng đào tạo,True,ambiguous,Cảm xúc trái chiều: khen giảng dạy nhưng chê chấm điểm gắt
+BM_021,Neutral,Khác,True,ambiguous,Pha trộn: khen cơ sở vật chất nhưng chê học phí đắt đỏ
+BM_022,Negative,Chất lượng đào tạo,True,ambiguous,Giao thoa giữa đầu ra việc làm và chi phí học tập
+BM_023,Neutral,Khác,True,ambiguous,Cảm xúc trung dung lưng chừng; không rõ đối tượng cụ thể
+BM_024,Negative,Tuyển sinh,True,ambiguous,Hoài nghi về điểm chuẩn tuyển sinh gắn với cơ hội nghề nghiệp
+BM_025,Neutral,Khác,True,insufficient_context,Cụm từ quá ngắn không đủ ngữ cảnh đánh giá
+BM_026,Neutral,Khác,True,insufficient_context,Teencode biểu cảm mạng xã hội không có nội dung ngữ nghĩa
+BM_027,Positive,Chất lượng đào tạo,True,insufficient_context,Khen ngợi dùng teencode viết tắt thiếu chi tiết
+BM_028,Neutral,Khác,True,insufficient_context,Cụm từ tương tác giữ chỗ trên mạng xã hội
+BM_029,Positive,Khác,True,insufficient_context,Lời cảm ơn ngắn không rõ ngữ cảnh đối tượng
+BM_030,Positive,Học phí và học bổng,True,insufficient_context,Thành ngữ phụ thuộc ngữ cảnh vừa về giá vừa về chất lượng
+BM_031,Neutral,Khác,False,out_of_domain,Rao vặt mua bán quần áo ngoài phạm vi giáo dục
+BM_032,Neutral,Khác,False,out_of_domain,Tìm người ở ghép phòng trọ ngoài trường
+BM_033,Neutral,Khác,False,out_of_domain,Tuyển dụng việc làm thêm quán cà phê ngoài trường
+BM_034,Neutral,Khác,False,out_of_domain,Dịch vụ cho thuê xe máy ngoài trường
+BM_035,Neutral,Khác,False,out_of_domain,Rủ rê xem bóng đá giải trí cá nhân
+BM_036,Negative,Khác,False,out_of_domain,Cảnh báo vệ sinh an toàn thực phẩm hàng quán ngoài trường

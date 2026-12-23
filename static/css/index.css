@@ -1,0 +1,322 @@
+:root {
+    --brand: oklch(52% 0.17 168);
+    --brand-dark: oklch(42% 0.16 168);
+    --brand-light: oklch(94% 0.06 168);
+    --brand-glow: oklch(52% 0.17 168 / 0.28);
+    --bg: oklch(97% 0.006 168);
+    --surface: oklch(100% 0.004 168 / 0.82);
+    --border: oklch(100% 0.004 168 / 0.65);
+    --border-subtle: oklch(88% 0.008 168);
+    --text: oklch(14% 0.008 168);
+    --muted: oklch(50% 0.012 168);
+    --subtle: oklch(68% 0.010 168);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+/* ── Neural Network Canvas ── */
+#neural-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ── Ambient orbs ── */
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+}
+.bg-orb-1 {
+    width: 560px; height: 560px;
+    background: oklch(72% 0.14 168 / 0.15);
+    top: -200px; left: -160px;
+    animation: driftA 16s ease-in-out infinite;
+}
+.bg-orb-2 {
+    width: 420px; height: 420px;
+    background: oklch(62% 0.12 200 / 0.12);
+    bottom: -100px; right: -100px;
+    animation: driftB 20s ease-in-out infinite;
+}
+.bg-orb-3 {
+    width: 280px; height: 280px;
+    background: oklch(80% 0.10 140 / 0.10);
+    top: 50%; left: 55%;
+    animation: driftC 24s ease-in-out infinite;
+}
+
+@keyframes driftA { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-40px) scale(1.07); } }
+@keyframes driftB { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-24px,32px) scale(1.05); } }
+@keyframes driftC { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-46%,-54%) scale(1.10); } }
+
+/* ── Auth Shell - Bootstrap row override ── */
+.auth-shell {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+}
+
+/* Left pane — AI brand panel */
+.brand-panel {
+    background: linear-gradient(145deg, oklch(48% 0.18 168 / 0.92), oklch(36% 0.16 185 / 0.95));
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+}
+.brand-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+}
+.brand-panel-inner { position: relative; z-index: 2; }
+.bp-logo {
+    width: 64px; height: 64px;
+    background: oklch(100% 0.01 168 / 0.18);
+    border: 1px solid oklch(100% 0.01 168 / 0.25);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; color: #fff;
+    backdrop-filter: blur(10px);
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+    0%,100% { box-shadow: 0 0 0 0 oklch(100% 0.01 168 / 0.3); }
+    50% { box-shadow: 0 0 0 12px oklch(100% 0.01 168 / 0); }
+}
+.bp-headline {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+.bp-headline span { color: oklch(88% 0.10 168); }
+.bp-desc {
+    font-size: 1rem;
+    color: oklch(100% 0.01 168 / 0.72);
+    font-weight: 500;
+    line-height: 1.7;
+    max-width: 38ch;
+}
+.bp-feat {
+    display: flex; align-items: center; gap: 12px;
+    color: oklch(100% 0.01 168 / 0.85);
+    font-size: 0.9rem; font-weight: 600;
+}
+.bp-feat-icon {
+    width: 36px; height: 36px;
+    background: oklch(100% 0.01 168 / 0.12);
+    border: 1px solid oklch(100% 0.01 168 / 0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; color: oklch(88% 0.10 168);
+    flex-shrink: 0;
+}
+
+/* Floating data cards on brand panel */
+.float-card {
+    position: absolute;
+    background: oklch(100% 0.01 168 / 0.12);
+    border: 1px solid oklch(100% 0.01 168 / 0.18);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+}
+.float-card-1 { bottom: 140px; right: 1.5rem; animation: floatCard1 6s ease-in-out infinite; }
+.float-card-2 { top: 140px; right: 1.5rem; animation: floatCard2 8s ease-in-out infinite; }
+@keyframes floatCard1 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes floatCard2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+.float-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+.float-dot.amber { background: #fbbf24; }
+
+/* Auth card — glassmorphism */
+.auth-card {
+    background: var(--surface);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: 0 1px 2px oklch(14% 0.008 168 / 0.04), 0 8px 32px oklch(14% 0.008 168 / 0.08), 0 40px 80px oklch(14% 0.008 168 / 0.06);
+    animation: cardIn 0.55s var(--ease-out-expo) both;
+}
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card-header-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; color: #fff;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 24px var(--brand-glow);
+}
+
+/* Custom tabs */
+.auth-tabs {
+    display: flex;
+    background: oklch(93% 0.01 168 / 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 5px;
+    gap: 4px;
+}
+.auth-tab-btn {
+    flex: 1; padding: 9px 12px;
+    text-align: center; cursor: pointer;
+    border-radius: 10px; font-size: 0.875rem; font-weight: 600;
+    color: var(--muted); transition: all 0.2s var(--ease-out-quart);
+    border: none; background: none; font-family: inherit;
+}
+.auth-tab-btn.active {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 2px 8px var(--brand-glow);
+}
+
+/* Custom form inputs */
+.input-wrap { position: relative; }
+.input-wrap .input-icon {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%); color: var(--subtle);
+    font-size: 0.875rem; pointer-events: none;
+    z-index: 5;
+}
+.input-wrap .form-control {
+    padding: 13px 16px 13px 42px;
+    background: oklch(100% 0.003 168 / 0.75);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px; color: var(--text);
+    font-size: 0.9375rem; font-family: inherit;
+    font-weight: 500; transition: all 0.2s var(--ease-out-quart);
+    height: auto;
+}
+.input-wrap .form-control::placeholder { color: var(--subtle); font-weight: 400; }
+.input-wrap .form-control:focus {
+    outline: none; border-color: var(--brand);
+    background: oklch(100% 0.004 168);
+    box-shadow: 0 0 0 3px var(--brand-glow);
+}
+
+.forgot-link {
+    color: var(--brand);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    transition: opacity 0.15s;
+}
+.forgot-link:hover { opacity: 0.75; color: var(--brand); }
+
+.btn-brand {
+    width: 100%; padding: 13px; border: none;
+    border-radius: 12px; background: var(--brand);
+    color: #fff; font-size: 0.9375rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+    transition: all 0.2s var(--ease-out-quart);
+    box-shadow: 0 4px 16px var(--brand-glow);
+    letter-spacing: 0.01em;
+}
+.btn-brand:hover {
+    background: var(--brand-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--brand-glow);
+    color: #fff;
+}
+.btn-brand:active { transform: translateY(0); box-shadow: 0 2px 8px var(--brand-glow); }
+
+.divider-text {
+    color: var(--subtle);
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+}
+.divider-line { border-color: var(--border-subtle); }
+
+.btn-google {
+    width: 100%; padding: 11px;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 12px;
+    background: oklch(100% 0.003 168 / 0.6);
+    color: var(--text); font-size: 0.875rem; font-weight: 600;
+    font-family: inherit; cursor: pointer;
+    transition: all 0.2s var(--ease-out-quart);
+}
+.btn-google:hover {
+    background: oklch(100% 0.004 168);
+    border-color: oklch(78% 0.01 168);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px oklch(14% 0.008 168 / 0.06);
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* ═══════════════════════════════════════════
+   DARK MODE OVERRIDES — Login Page
+   ═══════════════════════════════════════════ */
+:root[data-theme="dark"] {
+    --brand-light: oklch(22% 0.06 168);
+    --border-subtle: oklch(30% 0.012 168);
+}
+
+:root[data-theme="dark"] .auth-card {
+    background: oklch(18% 0.008 168 / 0.88);
+    border-color: oklch(28% 0.010 168);
+    box-shadow: 0 1px 2px oklch(4% 0.008 168 / 0.20), 0 8px 32px oklch(4% 0.008 168 / 0.30);
+}
+
+:root[data-theme="dark"] .auth-tabs {
+    background: oklch(16% 0.01 168 / 0.7);
+    border-color: oklch(28% 0.010 168);
+}
+
+:root[data-theme="dark"] .input-wrap .form-control {
+    background: oklch(14% 0.006 168 / 0.8);
+    border-color: oklch(28% 0.010 168);
+    color: var(--text);
+}
+
+:root[data-theme="dark"] .input-wrap .form-control:focus {
+    background: oklch(12% 0.006 168);
+}
+
+:root[data-theme="dark"] .btn-google {
+    background: oklch(16% 0.006 168 / 0.7);
+    border-color: oklch(30% 0.010 168);
+    color: var(--text);
+}
+
+:root[data-theme="dark"] .btn-google:hover {
+    background: oklch(20% 0.008 168);
+    border-color: oklch(36% 0.012 168);
+}
+
+:root[data-theme="dark"] .brand-panel {
+    background: linear-gradient(145deg, oklch(18% 0.12 168 / 0.95), oklch(12% 0.10 185 / 0.98));
+}

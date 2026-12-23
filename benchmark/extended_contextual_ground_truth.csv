@@ -1,0 +1,73 @@
+item_id,expected_sentiment,expected_topic,context_dependent,difficulty,notes
+EC_001,Positive,Tuyển sinh,False,standard,Khen thủ tục xét tuyển học bạ và đội ngũ tư vấn tuyển sinh
+EC_002,Positive,Tuyển sinh,False,colloquial,Khen buổi livestream tư vấn tuyển sinh giúp tự tin đặt NV1
+EC_003,Positive,Tuyển sinh,True,contextual,Bình luận ngắn không chứa từ khóa tuyển sinh; dựa vào post_context về xét tuyển học bạ
+EC_004,Positive,Tuyển sinh,True,contextual,Khen giao diện xác nhận bước đầu mượt; chủ đề xác định từ bài đăng nhập học/trúng tuyển
+EC_005,Negative,Tuyển sinh,False,standard,Chê công bố điểm chuẩn mập mờ và hotline tuyển sinh không nghe máy
+EC_006,Negative,Tuyển sinh,False,colloquial,Phản ánh web nộp hồ sơ xét tuyển lỗi 500 và fanpage không phản hồi
+EC_007,Negative,Tuyển sinh,True,contextual,Chê hotline và nhắn tin chậm trễ; chủ đề Tuyển sinh xác định qua post_context
+EC_008,Negative,Tuyển sinh,True,contextual,Bức xúc thông tin thay đổi sát giờ; chủ đề Tuyển sinh xác định qua post_context điểm chuẩn
+EC_009,Neutral,Tuyển sinh,False,standard,Hỏi hạn chót và giấy tờ công chứng xét tuyển học bạ
+EC_010,Neutral,Tuyển sinh,False,standard,Hỏi tổ hợp môn và chỉ tiêu tuyển sinh ngành AI
+EC_011,Neutral,Tuyển sinh,True,contextual,Hỏi cách nộp bản cứng/scan; chủ đề Tuyển sinh dựa trên post_context xét tuyển
+EC_012,Neutral,Tuyển sinh,True,contextual,Hỏi lịch danh sách chính thức và thủ tục; chủ đề Tuyển sinh từ post_context nhập học
+EC_013,Positive,Học phí và học bổng,False,standard,Khen chính sách học bổng khuyến khích công bằng và giải ngân kịp thời
+EC_014,Positive,Học phí và học bổng,False,standard,Khen gói miễn giảm học phí hỗ trợ sinh viên nhanh chóng
+EC_015,Positive,Học phí và học bổng,True,contextual,Vui mừng nhận tiền về tài khoản; chủ đề Học phí và học bổng từ post_context học bổng
+EC_016,Positive,Học phí và học bổng,True,contextual,Khen chính sách chia nhỏ đợt nhân văn; chủ đề từ post_context ưu đãi đóng tiền
+EC_017,Negative,Học phí và học bổng,False,standard,Bức xúc tăng học phí đột ngột 15% không báo trước
+EC_018,Negative,Học phí và học bổng,False,standard,Phản ánh đã chuyển khoản học phí nhưng hệ thống vẫn báo nợ
+EC_019,Negative,Học phí và học bổng,True,contextual,Bình luận ngắn than giá chát/lại tăng; chủ đề xác định từ post_context điều chỉnh học phí
+EC_020,Negative,Học phí và học bổng,True,contextual,Phản ánh trừ tiền 4 ngày chưa có biên lai; chủ đề từ post_context nộp học phí
+EC_021,Neutral,Học phí và học bổng,False,standard,Hỏi hạn đóng học phí và số tài khoản phòng tài chính
+EC_022,Neutral,Học phí và học bổng,False,standard,Hỏi điểm GPA tối thiểu xét học bổng loại giỏi
+EC_023,Neutral,Học phí và học bổng,True,contextual,Hỏi thủ tục xin gia hạn đóng muộn; chủ đề từ post_context nộp học phí
+EC_024,Neutral,Học phí và học bổng,True,contextual,Hỏi thời gian đợt xét tiếp theo; chủ đề từ post_context danh sách học bổng
+EC_025,Positive,Chất lượng đào tạo,False,standard,Khen giảng viên CNTT dạy có tâm và bám sát thực tế doanh nghiệp
+EC_026,Positive,Chất lượng đào tạo,False,colloquial,"Khen giảng viên dạy dễ hiểu, sửa đồ án tận tình"
+EC_027,Positive,Chất lượng đào tạo,True,contextual,Khen buổi thực hành bám sát thực tế; chủ đề từ post_context chất lượng giảng dạy
+EC_028,Positive,Chất lượng đào tạo,True,contextual,Khen phương pháp chấm đồ án theo tuần giúp hiểu sâu kiến thức
+EC_029,Negative,Chất lượng đào tạo,False,standard,Chê chương trình nặng lý thuyết cũ và giảng viên đọc slide
+EC_030,Negative,Chất lượng đào tạo,False,colloquial,Bức xúc cổng đăng ký môn học lag và cháy slot tín chỉ
+EC_031,Negative,Chất lượng đào tạo,True,contextual,Phàn nàn web xoay vòng rồi hết chỗ; chủ đề xác định từ post_context đăng ký tín chỉ
+EC_032,Negative,Chất lượng đào tạo,True,contextual,Phàn nàn chấm điểm gắt và phúc khảo chậm trễ ảnh hưởng tốt nghiệp
+EC_033,Neutral,Chất lượng đào tạo,False,standard,Hỏi giáo trình và điều kiện dự thi môn Trí tuệ nhân tạo
+EC_034,Neutral,Chất lượng đào tạo,False,standard,Hỏi thời gian nộp đơn xin phúc khảo điểm thi
+EC_035,Neutral,Chất lượng đào tạo,True,contextual,Hỏi lịch học bổ sung cho lớp trùng ca; chủ đề từ post_context đăng ký môn học
+EC_036,Neutral,Chất lượng đào tạo,True,contextual,Hỏi môn thực tập doanh nghiệp trong khung chương trình mới
+EC_037,Positive,Cơ sở vật chất,False,standard,"Khen thư viện tự học, điều hòa và cấu hình PC phòng lab"
+EC_038,Positive,Cơ sở vật chất,False,standard,"Khen phòng học tòa A2 sạch đẹp, máy chiếu nét, wifi mạnh"
+EC_039,Positive,Cơ sở vật chất,True,contextual,Khen không gian tầng 3 sáng sủa có ổ cắm từng bàn; chủ đề từ post_context thư viện
+EC_040,Positive,Cơ sở vật chất,True,contextual,Khen hệ thống quẹt thẻ mới nhanh gọn; chủ đề từ post_context bãi giữ xe thông minh
+EC_041,Negative,Cơ sở vật chất,False,standard,Phản ánh nhà vệ sinh bốc mùi và thang máy hỏng lâu ngày
+EC_042,Negative,Cơ sở vật chất,False,colloquial,Phản ánh điều hòa phòng học hỏng và wifi lag như rùa
+EC_043,Negative,Cơ sở vật chất,True,contextual,Chê quạt quay cọt kẹt và máy chiếu mờ trong phòng; gắn post_context giảng đường
+EC_044,Negative,Cơ sở vật chất,True,contextual,Phàn nàn mạng tầng 5 rớt và nước nóng chập chờn; gắn post_context ký túc xá
+EC_045,Neutral,Cơ sở vật chất,False,standard,Hỏi giờ mở cửa thư viện và phòng tự học cuối tuần
+EC_046,Neutral,Cơ sở vật chất,False,standard,Hỏi phí gửi xe tháng và quầy đăng ký thẻ xe
+EC_047,Neutral,Cơ sở vật chất,True,contextual,Hỏi giờ hoàn tất bảo trì điện tòa A2; chủ đề CSVC từ post_context
+EC_048,Neutral,Cơ sở vật chất,True,contextual,Hỏi lịch đăng ký suất ở mới; chủ đề CSVC xác định qua post_context ký túc xá
+EC_049,Positive,Trải nghiệm sinh viên,False,colloquial,Khen chuỗi sự kiện chào tân sinh viên và ngày hội CLB đỉnh chóp
+EC_050,Positive,Trải nghiệm sinh viên,False,standard,Khen phòng CTSV hỗ trợ làm thẻ và giấy xác nhận nhiệt tình
+EC_051,Positive,Trải nghiệm sinh viên,True,contextual,Khen đêm gala cháy hết mình; chủ đề từ post_context sự kiện chào tân sinh viên
+EC_052,Positive,Trải nghiệm sinh viên,True,contextual,Khen trải nghiệm học kỹ năng mềm và kết bạn; chủ đề từ post_context CLB & mùa hè xanh
+EC_053,Negative,Trải nghiệm sinh viên,False,standard,Bức xúc đoàn hội làm việc quan liêu và ép tham gia lấy điểm rèn luyện
+EC_054,Negative,Trải nghiệm sinh viên,False,standard,Phàn nàn xin giấy xác nhận sinh viên chậm và thái độ khó chịu
+EC_055,Negative,Trải nghiệm sinh viên,True,contextual,Bất mãn cập nhật minh chứng lỗi bị trừ điểm oan; chủ đề từ post_context điểm rèn luyện
+EC_056,Negative,Trải nghiệm sinh viên,True,contextual,Chê khâu check-in lộn xộn phải đứng chờ ngoài trời; chủ đề từ post_context sự kiện CLB
+EC_057,Neutral,Trải nghiệm sinh viên,False,standard,Xin link đăng ký tham gia CLB ghi-ta hoặc Truyền thông
+EC_058,Neutral,Trải nghiệm sinh viên,False,standard,Hỏi hạn cuối nộp minh chứng điểm rèn luyện học kỳ 2
+EC_059,Neutral,Trải nghiệm sinh viên,True,contextual,Hỏi lịch tiếp làm lại thẻ bị mất; chủ đề từ post_context phòng CTSV
+EC_060,Neutral,Trải nghiệm sinh viên,True,contextual,Hỏi link album ảnh sự kiện tối qua; chủ đề từ post_context ngày hội CLB
+EC_061,Positive,Khác,False,standard,Chúc mừng lễ kỷ niệm 25 năm thành lập trường
+EC_062,Positive,Khác,False,standard,Cảm xúc kỷ niệm đẹp của cựu sinh viên về mái trường
+EC_063,Positive,Khác,True,contextual,Khen quy trình công văn hành chính trực tuyến gọn nhẹ; chủ đề hành chính chung (Khác)
+EC_064,Positive,Khác,True,contextual,Lời chúc mừng năm mới tới cán bộ và sinh viên
+EC_065,Negative,Khác,False,standard,Cảnh báo quán cơm tấm ngoài cổng bán đồ ăn ôi thiu
+EC_066,Negative,Khác,False,standard,Phản ánh kẹt xe đường trước cổng trường giờ cao điểm
+EC_067,Negative,Khác,True,contextual,Bất an về an ninh mất đồ vặt khu vực ngõ bên ngoài trường
+EC_068,Negative,Khác,True,contextual,Phản ánh cổng tra cứu công văn hành chính chung lỗi đăng nhập
+EC_069,Neutral,Khác,False,standard,Hỏi giờ làm việc văn phòng một cửa
+EC_070,Neutral,Khác,False,standard,Tin tìm người ở ghép phòng trọ ngoài trường
+EC_071,Neutral,Khác,True,contextual,Hỏi lịch mở cửa lại bộ phận hành chính sau nghỉ lễ
+EC_072,Neutral,Khác,True,contextual,Tin tuyển dụng part-time quán trà sữa ngoài cổng trường

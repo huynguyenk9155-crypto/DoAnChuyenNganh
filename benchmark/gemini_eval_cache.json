@@ -1,0 +1,1825 @@
+{
+  "model_name": "gemini-2.5-flash",
+  "strat_preds": {
+    "0": {
+      "comment_id": 0,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "slide, học tập"
+    },
+    "1": {
+      "comment_id": 1,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "bắn súng, điểm số, ngưỡng mộ"
+    },
+    "2": {
+      "comment_id": 2,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "đồ án, nhóm, exe"
+    },
+    "3": {
+      "comment_id": 3,
+      "sentiment": "Neutral",
+      "score": 0.2,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "Coursera, thi, học vượt"
+    },
+    "4": {
+      "comment_id": 4,
+      "sentiment": "Negative",
+      "score": -0.4,
+      "topic": "Khác",
+      "keywords": "đăng ký cải thiện, thi, quên"
+    },
+    "5": {
+      "comment_id": 5,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "học online, học offline"
+    },
+    "6": {
+      "comment_id": 6,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "áo trường, đại học FPT, nôn nóng"
+    },
+    "7": {
+      "comment_id": 7,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Khác",
+      "keywords": "nhất bạn"
+    },
+    "8": {
+      "comment_id": 8,
+      "sentiment": "Positive",
+      "score": 0.7,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "diễn tốt, biểu diễn"
+    },
+    "9": {
+      "comment_id": 9,
+      "sentiment": "Neutral",
+      "score": -0.2,
+      "topic": "Học phí và học bổng",
+      "keywords": "tiền, học phí, chi phí"
+    },
+    "10": {
+      "comment_id": 10,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "đồ án, nhóm, exe"
+    },
+    "11": {
+      "comment_id": 11,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "thi, lịch thi"
+    },
+    "12": {
+      "comment_id": 12,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "review, giảng viên"
+    },
+    "13": {
+      "comment_id": 13,
+      "sentiment": "Negative",
+      "score": -0.4,
+      "topic": "Khác",
+      "keywords": "đăng ký cải thiện, thi, quên"
+    },
+    "14": {
+      "comment_id": 14,
+      "sentiment": "Neutral",
+      "score": 0.2,
+      "topic": "Khác",
+      "keywords": "chill, thông báo"
+    },
+    "15": {
+      "comment_id": 15,
+      "sentiment": "Positive",
+      "score": 0.7,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "kỳ học, chill"
+    },
+    "16": {
+      "comment_id": 16,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "thi lại, điểm cộng"
+    },
+    "17": {
+      "comment_id": 17,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "nghỉ học, tuần học"
+    },
+    "18": {
+      "comment_id": 18,
+      "sentiment": "Positive",
+      "score": 0.6,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "thầy chấm bài, dễ"
+    },
+    "19": {
+      "comment_id": 19,
+      "sentiment": "Neutral",
+      "score": -0.1,
+      "topic": "Khác",
+      "keywords": "mã môn, tra cứu"
+    },
+    "20": {
+      "comment_id": 20,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "giảng viên, chuyên môn tốt"
+    },
+    "21": {
+      "comment_id": 21,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "Digital Marketing, đỉnh"
+    },
+    "22": {
+      "comment_id": 22,
+      "sentiment": "Negative",
+      "score": -0.4,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "lịch thi, áp lực"
+    },
+    "23": {
+      "comment_id": 23,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "slide, tài liệu học"
+    },
+    "24": {
+      "comment_id": 24,
+      "sentiment": "Negative",
+      "score": -0.5,
+      "topic": "Khác",
+      "keywords": "đề thi, hỏi đáp"
+    },
+    "25": {
+      "comment_id": 25,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "Ninh Bình, hỏi thăm"
+    },
+    "26": {
+      "comment_id": 26,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Khác",
+      "keywords": "cảm ơn, biết ơn"
+    },
+    "27": {
+      "comment_id": 27,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "Digital Marketing, đỉnh khỏi bàn"
+    },
+    "28": {
+      "comment_id": 28,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "nhận đồ, liên hệ"
+    },
+    "29": {
+      "comment_id": 29,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "học ở trường, thích lắm"
+    },
+    "30": {
+      "comment_id": 30,
+      "sentiment": "Negative",
+      "score": -0.6,
+      "topic": "Học phí và học bổng",
+      "keywords": "đóng học phí, thi lại"
+    },
+    "31": {
+      "comment_id": 31,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "scam, đồ nhận, chất lượng kém"
+    },
+    "32": {
+      "comment_id": 32,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "Vstep, chứng chỉ"
+    },
+    "33": {
+      "comment_id": 33,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "nợ môn, đồ án"
+    },
+    "34": {
+      "comment_id": 34,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "lùa gà, chất lượng, kinh tế"
+    },
+    "35": {
+      "comment_id": 35,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "sai chính tả"
+    },
+    "36": {
+      "comment_id": 36,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "thầy, sấy, điểm"
+    },
+    "37": {
+      "comment_id": 37,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "out, tháng"
+    },
+    "38": {
+      "comment_id": 38,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Khác",
+      "keywords": "hỏi đáp, kỳ 1"
+    },
+    "39": {
+      "comment_id": 39,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "intern, mentor, không lương"
+    },
+    "40": {
+      "comment_id": 40,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "cúp, cay"
+    },
+    "41": {
+      "comment_id": 41,
+      "sentiment": "Neutral",
+      "score": -0.2,
+      "topic": "Học phí và học bổng",
+      "keywords": "phí cơ sở"
+    },
+    "42": {
+      "comment_id": 42,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "quạt"
+    },
+    "43": {
+      "comment_id": 43,
+      "sentiment": "Neutral",
+      "score": -0.1,
+      "topic": "Khác",
+      "keywords": "khó"
+    },
+    "44": {
+      "comment_id": 44,
+      "sentiment": "Neutral",
+      "score": -0.2,
+      "topic": "Khác",
+      "keywords": "hủy, khảo thí, thi lại"
+    },
+    "45": {
+      "comment_id": 45,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "học tập, SUM26, choáy lửa"
+    },
+    "46": {
+      "comment_id": 46,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Học phí và học bổng",
+      "keywords": "ưu đãi, học phí"
+    },
+    "47": {
+      "comment_id": 47,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "trượt môn, hạ bằng"
+    },
+    "48": {
+      "comment_id": 48,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "rơi mất"
+    },
+    "49": {
+      "comment_id": 49,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "trả lời, hỏi đáp"
+    },
+    "50": {
+      "comment_id": 50,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "không nên học, chê"
+    },
+    "51": {
+      "comment_id": 51,
+      "sentiment": "Neutral",
+      "score": -0.2,
+      "topic": "Khác",
+      "keywords": "vấn đề, thế giới"
+    },
+    "52": {
+      "comment_id": 52,
+      "sentiment": "Negative",
+      "score": -0.6,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "đi học, lở dở"
+    },
+    "53": {
+      "comment_id": 53,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "môn khắt khe, code, nộp bài"
+    },
+    "54": {
+      "comment_id": 54,
+      "sentiment": "Negative",
+      "score": -0.5,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "nợ môn, hạ bậc"
+    },
+    "55": {
+      "comment_id": 55,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "khả năng"
+    },
+    "56": {
+      "comment_id": 56,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "biết sợ"
+    },
+    "57": {
+      "comment_id": 57,
+      "sentiment": "Negative",
+      "score": -0.6,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "liên hệ doanh nghiệp, số liệu, hội đồng"
+    },
+    "58": {
+      "comment_id": 58,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "biết sợ"
+    },
+    "59": {
+      "comment_id": 59,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Khác",
+      "keywords": "thua"
+    },
+    "60": {
+      "comment_id": 60,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "slot chiều"
+    },
+    "61": {
+      "comment_id": 61,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "ib"
+    },
+    "62": {
+      "comment_id": 62,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Khác",
+      "keywords": "cứu"
+    },
+    "63": {
+      "comment_id": 63,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "lưu ý"
+    },
+    "64": {
+      "comment_id": 64,
+      "sentiment": "Positive",
+      "score": 0.6,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "nghỉ 1 tháng"
+    },
+    "65": {
+      "comment_id": 65,
+      "sentiment": "Positive",
+      "score": 0.7,
+      "topic": "Cơ sở vật chất",
+      "keywords": "bể bơi, fs"
+    },
+    "66": {
+      "comment_id": 66,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "đồ án tốt nghiệp, project, rớt môn"
+    },
+    "67": {
+      "comment_id": 67,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "dạy đẳng cấp"
+    },
+    "68": {
+      "comment_id": 68,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "điểm danh"
+    },
+    "69": {
+      "comment_id": 69,
+      "sentiment": "Neutral",
+      "score": 0.2,
+      "topic": "Khác",
+      "keywords": "notebooklm"
+    },
+    "70": {
+      "comment_id": 70,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "trả lại đồ"
+    },
+    "71": {
+      "comment_id": 71,
+      "sentiment": "Neutral",
+      "score": -0.2,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "ôn thi, eenm402"
+    },
+    "72": {
+      "comment_id": 72,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "bình thường"
+    },
+    "73": {
+      "comment_id": 73,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "không"
+    },
+    "74": {
+      "comment_id": 74,
+      "sentiment": "Neutral",
+      "score": 0.1,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "code, lý thuyết"
+    },
+    "75": {
+      "comment_id": 75,
+      "sentiment": "Negative",
+      "score": -0.6,
+      "topic": "Khác",
+      "keywords": "tranh cãi, biết gì"
+    },
+    "76": {
+      "comment_id": 76,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "github, student, canva"
+    },
+    "77": {
+      "comment_id": 77,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Khác",
+      "keywords": "chửi thề, FPT"
+    },
+    "78": {
+      "comment_id": 78,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "ojt, gpa, nhạc cụ"
+    },
+    "79": {
+      "comment_id": 79,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "ibb"
+    },
+    "80": {
+      "comment_id": 80,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "cứu, giúp đỡ"
+    },
+    "81": {
+      "comment_id": 81,
+      "sentiment": "Positive",
+      "score": 0.6,
+      "topic": "Khác",
+      "keywords": "chỉ có m, tin tưởng"
+    },
+    "82": {
+      "comment_id": 82,
+      "sentiment": "Neutral",
+      "score": -0.2,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "môn học, căng thẳng"
+    },
+    "83": {
+      "comment_id": 83,
+      "sentiment": "Positive",
+      "score": 0.7,
+      "topic": "Khác",
+      "keywords": "tín, uy tín"
+    },
+    "84": {
+      "comment_id": 84,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "check ib, nhắn tin"
+    },
+    "85": {
+      "comment_id": 85,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "mít"
+    },
+    "86": {
+      "comment_id": 86,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "mua FPT"
+    },
+    "87": {
+      "comment_id": 87,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "tau"
+    },
+    "88": {
+      "comment_id": 88,
+      "sentiment": "Neutral",
+      "score": -0.2,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "debate, học tập, bài tập"
+    },
+    "89": {
+      "comment_id": 89,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "group, khách hàng, ví dụ"
+    }
+  },
+  "strat_time": 37.189424000000145,
+  "strat_fallback_count": 0,
+  "bm_preds": {
+    "0": {
+      "comment_id": 0,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Tuyển sinh",
+      "keywords": "xét tuyển học bạ, tư vấn nhiệt tình"
+    },
+    "1": {
+      "comment_id": 1,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Tuyển sinh",
+      "keywords": "điểm chuẩn, hotline tuyển sinh"
+    },
+    "2": {
+      "comment_id": 2,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "hồ sơ xét tuyển, nguyện vọng 2"
+    },
+    "3": {
+      "comment_id": 3,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Học phí và học bổng",
+      "keywords": "học bổng, khuyến khích học tập"
+    },
+    "4": {
+      "comment_id": 4,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Học phí và học bổng",
+      "keywords": "học phí tăng, sinh viên"
+    },
+    "5": {
+      "comment_id": 5,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "nộp học phí, phòng tài vụ"
+    },
+    "6": {
+      "comment_id": 6,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "thầy cô, kiến thức thực tế"
+    },
+    "7": {
+      "comment_id": 7,
+      "sentiment": "Negative",
+      "score": -0.75,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "chương trình học, giảng viên"
+    },
+    "8": {
+      "comment_id": 8,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "Trí tuệ nhân tạo, giáo trình"
+    },
+    "9": {
+      "comment_id": 9,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "thư viện, phòng lab"
+    },
+    "10": {
+      "comment_id": 10,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "nhà vệ sinh, thang máy hỏng"
+    },
+    "11": {
+      "comment_id": 11,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "khuôn viên, gửi xe"
+    },
+    "12": {
+      "comment_id": 12,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "câu lạc bộ, sự kiện, đỉnh chóp"
+    },
+    "13": {
+      "comment_id": 13,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "đoàn hội, điểm rèn luyện"
+    },
+    "14": {
+      "comment_id": 14,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "câu lạc bộ, ghi-ta"
+    },
+    "15": {
+      "comment_id": 15,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "kỷ niệm thành lập, phát triển"
+    },
+    "16": {
+      "comment_id": 16,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "thời khóa biểu, bất cập"
+    },
+    "17": {
+      "comment_id": 17,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "văn phòng một cửa, lịch làm việc"
+    },
+    "18": {
+      "comment_id": 18,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "pass áo hoodie, bán đồ"
+    },
+    "19": {
+      "comment_id": 19,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "ở ghép, phòng trọ"
+    },
+    "20": {
+      "comment_id": 20,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "tuyển nhân viên, part-time"
+    },
+    "21": {
+      "comment_id": 21,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "cho thuê xe máy, giá rẻ"
+    },
+    "22": {
+      "comment_id": 22,
+      "sentiment": "Positive",
+      "score": 0.5,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "bóng đá, lập kèo"
+    },
+    "23": {
+      "comment_id": 23,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Khác",
+      "keywords": "cảnh báo, đồ ăn ôi thiu"
+    }
+  },
+  "bm_time": 3.9344856000000163,
+  "bm_fallback_count": 0,
+  "ext_noctx_preds": {
+    "0": {
+      "comment_id": 0,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Tuyển sinh",
+      "keywords": "thủ tục xét tuyển, tư vấn tuyển sinh"
+    },
+    "1": {
+      "comment_id": 1,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Tuyển sinh",
+      "keywords": "tư vấn tuyển sinh, ngành CNTT"
+    },
+    "2": {
+      "comment_id": 2,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Tuyển sinh",
+      "keywords": "nộp hồ sơ, xác nhận"
+    },
+    "3": {
+      "comment_id": 3,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Tuyển sinh",
+      "keywords": "giao diện, nộp giấy tờ"
+    },
+    "4": {
+      "comment_id": 4,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Tuyển sinh",
+      "keywords": "điểm chuẩn, hotline tuyển sinh"
+    },
+    "5": {
+      "comment_id": 5,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Tuyển sinh",
+      "keywords": "nộp hồ sơ, lỗi hệ thống"
+    },
+    "6": {
+      "comment_id": 6,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Tuyển sinh",
+      "keywords": "liên hệ, chăm sóc khách hàng"
+    },
+    "7": {
+      "comment_id": 7,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Tuyển sinh",
+      "keywords": "thông tin tuyển sinh, thất vọng"
+    },
+    "8": {
+      "comment_id": 8,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "hạn chót, nộp hồ sơ, học bạ"
+    },
+    "9": {
+      "comment_id": 9,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "Trí tuệ nhân tạo, xét tuyển, tổ hợp môn"
+    },
+    "10": {
+      "comment_id": 10,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "nộp bản cứng, bản scan, hồ sơ"
+    },
+    "11": {
+      "comment_id": 11,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "danh sách chính thức, thủ tục trực tiếp"
+    },
+    "12": {
+      "comment_id": 12,
+      "sentiment": "Positive",
+      "score": 0.85,
+      "topic": "Học phí và học bổng",
+      "keywords": "học bổng, minh bạch, giải ngân"
+    },
+    "13": {
+      "comment_id": 13,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Học phí và học bổng",
+      "keywords": "miễn giảm học phí, tài chính"
+    },
+    "14": {
+      "comment_id": 14,
+      "sentiment": "Positive",
+      "score": 0.85,
+      "topic": "Học phí và học bổng",
+      "keywords": "học bổng, thủ tục xét duyệt"
+    },
+    "15": {
+      "comment_id": 15,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Học phí và học bổng",
+      "keywords": "chia nhỏ học phí, chính sách nhân văn"
+    },
+    "16": {
+      "comment_id": 16,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Học phí và học bổng",
+      "keywords": "tăng học phí, áp lực tài chính"
+    },
+    "17": {
+      "comment_id": 17,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Học phí và học bổng",
+      "keywords": "đóng học phí, lỗi hệ thống, phòng tài vụ"
+    },
+    "18": {
+      "comment_id": 18,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Học phí và học bổng",
+      "keywords": "tăng học phí, giá chát"
+    },
+    "19": {
+      "comment_id": 19,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Học phí và học bổng",
+      "keywords": "trừ tiền, biên lai học phí, chậm hỗ trợ"
+    },
+    "20": {
+      "comment_id": 20,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "hạn chót đóng học phí, số tài khoản"
+    },
+    "21": {
+      "comment_id": 21,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "điểm GPA, xét học bổng"
+    },
+    "22": {
+      "comment_id": 22,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "đóng muộn học phí, đơn gia hạn"
+    },
+    "23": {
+      "comment_id": 23,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "xét học bổng, đăng ký học bổng"
+    },
+    "24": {
+      "comment_id": 24,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "giảng viên, thực tập, chất lượng đào tạo"
+    },
+    "25": {
+      "comment_id": 25,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "dễ hiểu, chất lượng đào tạo, giảng viên"
+    },
+    "26": {
+      "comment_id": 26,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "thực hành, thầy hướng dẫn, tiến bộ"
+    },
+    "27": {
+      "comment_id": 27,
+      "sentiment": "Positive",
+      "score": 0.85,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "chấm đồ án, hiểu sâu kiến thức"
+    },
+    "28": {
+      "comment_id": 28,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "chương trình học nặng, đọc slide, giảng viên chán"
+    },
+    "29": {
+      "comment_id": 29,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Khác",
+      "keywords": "cổng đăng ký môn học, lag treo, đăng ký tín chỉ"
+    },
+    "30": {
+      "comment_id": 30,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "web lỗi, hết chỗ, ức chế"
+    },
+    "31": {
+      "comment_id": 31,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "chấm điểm, phúc khảo, chậm tốt nghiệp"
+    },
+    "32": {
+      "comment_id": 32,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "Trí tuệ nhân tạo, giáo trình, điều kiện dự thi"
+    },
+    "33": {
+      "comment_id": 33,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "phúc khảo điểm, thời gian, nộp đơn"
+    },
+    "34": {
+      "comment_id": 34,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "lịch học, cổng sinh viên, trùng ca"
+    },
+    "35": {
+      "comment_id": 35,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "khung chương trình, thực tập doanh nghiệp"
+    },
+    "36": {
+      "comment_id": 36,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "thư viện, không gian tự học, phòng lab"
+    },
+    "37": {
+      "comment_id": 37,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Cơ sở vật chất",
+      "keywords": "Tòa A2, máy chiếu, wifi"
+    },
+    "38": {
+      "comment_id": 38,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "không gian, mát mẻ, ổ cắm"
+    },
+    "39": {
+      "comment_id": 39,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Cơ sở vật chất",
+      "keywords": "quẹt thẻ, nhanh gọn, hài lòng"
+    },
+    "40": {
+      "comment_id": 40,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "nhà vệ sinh, thang máy, bốc mùi"
+    },
+    "41": {
+      "comment_id": 41,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "điều hòa hỏng, nóng, wifi lag"
+    },
+    "42": {
+      "comment_id": 42,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "quạt hỏng, máy chiếu mờ, quá tệ"
+    },
+    "43": {
+      "comment_id": 43,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Cơ sở vật chất",
+      "keywords": "mạng rớt, nước nóng, kỹ thuật"
+    },
+    "44": {
+      "comment_id": 44,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "thư viện, giờ mở cửa, phòng tự học"
+    },
+    "45": {
+      "comment_id": 45,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "gửi xe, thẻ xe"
+    },
+    "46": {
+      "comment_id": 46,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "bảo trì điện, tòa A2, phòng tự học"
+    },
+    "47": {
+      "comment_id": 47,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "đăng ký suất ở, ký túc xá, sinh viên năm nhất"
+    },
+    "48": {
+      "comment_id": 48,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "chào tân sinh viên, câu lạc bộ, sân khấu"
+    },
+    "49": {
+      "comment_id": 49,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "thẻ sinh viên, phòng công tác sinh viên, hỗ trợ"
+    },
+    "50": {
+      "comment_id": 50,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "gala, sinh viên, không khí"
+    },
+    "51": {
+      "comment_id": 51,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "kỹ năng mềm, trải nghiệm tuyệt vời"
+    },
+    "52": {
+      "comment_id": 52,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "đoàn hội, điểm rèn luyện, phong trào"
+    },
+    "53": {
+      "comment_id": 53,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "giấy xác nhận sinh viên, thái độ, chậm trễ"
+    },
+    "54": {
+      "comment_id": 54,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "minh chứng, điểm rèn luyện, hỗ trợ"
+    },
+    "55": {
+      "comment_id": 55,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "check-in, tổ chức, mệt mỏi"
+    },
+    "56": {
+      "comment_id": 56,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "câu lạc bộ, ghi-ta, Truyền thông"
+    },
+    "57": {
+      "comment_id": 57,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "minh chứng, điểm rèn luyện, hệ thống"
+    },
+    "58": {
+      "comment_id": 58,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "làm lại thẻ, lịch tiếp sinh viên"
+    },
+    "59": {
+      "comment_id": 59,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "ảnh sự kiện, album, tải về"
+    },
+    "60": {
+      "comment_id": 60,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Khác",
+      "keywords": "kỷ niệm thành lập, phát triển"
+    },
+    "61": {
+      "comment_id": 61,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "thanh xuân, kỷ niệm, mái trường"
+    },
+    "62": {
+      "comment_id": 62,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Khác",
+      "keywords": "thủ tục hành chính, minh bạch"
+    },
+    "63": {
+      "comment_id": 63,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Khác",
+      "keywords": "chúc mừng năm mới, thầy cô"
+    },
+    "64": {
+      "comment_id": 64,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "quán cơm, đau bụng, an toàn thực phẩm"
+    },
+    "65": {
+      "comment_id": 65,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Khác",
+      "keywords": "kẹt xe, cổng trường, nguy hiểm"
+    },
+    "66": {
+      "comment_id": 66,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "mất đồ, an ninh, bất an"
+    },
+    "67": {
+      "comment_id": 67,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Khác",
+      "keywords": "lỗi đăng nhập, hồ sơ, phiền hà"
+    },
+    "68": {
+      "comment_id": 68,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "văn phòng, lịch làm việc"
+    },
+    "69": {
+      "comment_id": 69,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "ở ghép, phòng trọ"
+    },
+    "70": {
+      "comment_id": 70,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "hành chính, lịch mở cửa"
+    },
+    "71": {
+      "comment_id": 71,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "việc làm thêm, tuyển nhân viên"
+    }
+  },
+  "ext_noctx_time": 12.14962520000006,
+  "ext_noctx_fallback_count": 0,
+  "ext_withctx_preds": {
+    "0": {
+      "comment_id": 0,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Tuyển sinh",
+      "keywords": "xét tuyển học bạ, tư vấn tuyển sinh, nhanh gọn"
+    },
+    "1": {
+      "comment_id": 1,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Tuyển sinh",
+      "keywords": "nguyện vọng 1, ngành CNTT, tự tin"
+    },
+    "2": {
+      "comment_id": 2,
+      "sentiment": "Positive",
+      "score": 0.85,
+      "topic": "Tuyển sinh",
+      "keywords": "nộp hồ sơ, xác nhận, chu đáo"
+    },
+    "3": {
+      "comment_id": 3,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Tuyển sinh",
+      "keywords": "nộp giấy tờ, nhập học trực tuyến, siêu mượt"
+    },
+    "4": {
+      "comment_id": 4,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Tuyển sinh",
+      "keywords": "điểm chuẩn, mập mờ, hotline"
+    },
+    "5": {
+      "comment_id": 5,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Tuyển sinh",
+      "keywords": "nộp hồ sơ, lỗi 500, fanpage"
+    },
+    "6": {
+      "comment_id": 6,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Tuyển sinh",
+      "keywords": "nghe máy, nhắn tin, chậm trễ"
+    },
+    "7": {
+      "comment_id": 7,
+      "sentiment": "Negative",
+      "score": -0.95,
+      "topic": "Tuyển sinh",
+      "keywords": "thông tin mập mờ, hoang mang, thất vọng"
+    },
+    "8": {
+      "comment_id": 8,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "hạn chót, nộp hồ sơ, xét tuyển học bạ"
+    },
+    "9": {
+      "comment_id": 9,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "Trí tuệ nhân tạo, tổ hợp môn, chỉ tiêu"
+    },
+    "10": {
+      "comment_id": 10,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "bản cứng, bưu điện, bản scan"
+    },
+    "11": {
+      "comment_id": 11,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Tuyển sinh",
+      "keywords": "danh sách chính thức, thủ tục, trực tiếp"
+    },
+    "12": {
+      "comment_id": 12,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Học phí và học bổng",
+      "keywords": "học bổng, minh bạch, giải ngân"
+    },
+    "13": {
+      "comment_id": 13,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Học phí và học bổng",
+      "keywords": "miễn giảm học phí, hỗ trợ, tài chính"
+    },
+    "14": {
+      "comment_id": 14,
+      "sentiment": "Positive",
+      "score": 0.85,
+      "topic": "Học phí và học bổng",
+      "keywords": "nhận tin nhắn, học bổng, minh bạch"
+    },
+    "15": {
+      "comment_id": 15,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Học phí và học bổng",
+      "keywords": "chính sách học phí, trả góp 0%, ưu đãi"
+    },
+    "16": {
+      "comment_id": 16,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Học phí và học bổng",
+      "keywords": "tăng học phí, không thông báo, áp lực tài chính"
+    },
+    "17": {
+      "comment_id": 17,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Học phí và học bổng",
+      "keywords": "lỗi hệ thống, nợ học phí, phòng tài vụ"
+    },
+    "18": {
+      "comment_id": 18,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Học phí và học bổng",
+      "keywords": "tăng học phí, giá chát, chi phí cao"
+    },
+    "19": {
+      "comment_id": 19,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Học phí và học bổng",
+      "keywords": "chưa cập nhật biên lai, lỗi thanh toán, hỗ trợ kém"
+    },
+    "20": {
+      "comment_id": 20,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "hạn chót đóng học phí, số tài khoản, phòng tài chính"
+    },
+    "21": {
+      "comment_id": 21,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "điểm GPA, điều kiện học bổng, học bổng khuyến khích"
+    },
+    "22": {
+      "comment_id": 22,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "đóng học phí muộn, xin gia hạn, phòng nộp đơn"
+    },
+    "23": {
+      "comment_id": 23,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Học phí và học bổng",
+      "keywords": "xét học bổng, đăng ký học bổng, minh chứng hoạt động"
+    },
+    "24": {
+      "comment_id": 24,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "giảng viên tận tâm, chương trình CNTT, thực tập"
+    },
+    "25": {
+      "comment_id": 25,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "giảng viên giỏi, đồ án, chất lượng đào tạo"
+    },
+    "26": {
+      "comment_id": 26,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "thực hành, giảng viên hướng dẫn, tiến bộ"
+    },
+    "27": {
+      "comment_id": 27,
+      "sentiment": "Positive",
+      "score": 0.85,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "chấm đồ án, phương pháp đánh giá, hiểu sâu kiến thức"
+    },
+    "28": {
+      "comment_id": 28,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "lý thuyết cũ kỹ, giảng dạy nhàm chán, đọc slide"
+    },
+    "29": {
+      "comment_id": 29,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Khác",
+      "keywords": "lỗi đăng ký tín chỉ, cổng thông tin lag, đăng ký môn học"
+    },
+    "30": {
+      "comment_id": 30,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "web lỗi, đăng ký tín chỉ, ức chế"
+    },
+    "31": {
+      "comment_id": 31,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "chấm điểm gắt, phúc khảo, chậm tốt nghiệp"
+    },
+    "32": {
+      "comment_id": 32,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "Trí tuệ nhân tạo, giáo trình, lịch thi"
+    },
+    "33": {
+      "comment_id": 33,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "phúc khảo điểm, thời gian nộp đơn"
+    },
+    "34": {
+      "comment_id": 34,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "lịch học bổ sung, cổng sinh viên"
+    },
+    "35": {
+      "comment_id": 35,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Chất lượng đào tạo",
+      "keywords": "khung chương trình, thực tập doanh nghiệp"
+    },
+    "36": {
+      "comment_id": 36,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "thư viện, phòng lab, không gian tự học"
+    },
+    "37": {
+      "comment_id": 37,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Cơ sở vật chất",
+      "keywords": "tòa A2, wifi, máy chiếu"
+    },
+    "38": {
+      "comment_id": 38,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Cơ sở vật chất",
+      "keywords": "thư viện, tự học, tiện nghi"
+    },
+    "39": {
+      "comment_id": 39,
+      "sentiment": "Positive",
+      "score": 0.85,
+      "topic": "Cơ sở vật chất",
+      "keywords": "quẹt thẻ, bãi giữ xe, ký túc xá"
+    },
+    "40": {
+      "comment_id": 40,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "nhà vệ sinh, thang máy, hỏng hóc"
+    },
+    "41": {
+      "comment_id": 41,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Cơ sở vật chất",
+      "keywords": "điều hòa, wifi lag, phòng học"
+    },
+    "42": {
+      "comment_id": 42,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Cơ sở vật chất",
+      "keywords": "quạt hỏng, máy chiếu mờ, nóng"
+    },
+    "43": {
+      "comment_id": 43,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Cơ sở vật chất",
+      "keywords": "mạng rớt, nước nóng, ký túc xá"
+    },
+    "44": {
+      "comment_id": 44,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "thư viện, giờ mở cửa, phòng tự học"
+    },
+    "45": {
+      "comment_id": 45,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "phí gửi xe, bãi xe, thẻ xe"
+    },
+    "46": {
+      "comment_id": 46,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "bảo trì, tòa A2, phòng tự học"
+    },
+    "47": {
+      "comment_id": 47,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Cơ sở vật chất",
+      "keywords": "ký túc xá, sinh viên năm nhất, đăng ký"
+    },
+    "48": {
+      "comment_id": 48,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "chào tân sinh viên, câu lạc bộ, đỉnh chóp"
+    },
+    "49": {
+      "comment_id": 49,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "phòng CTSV, thẻ sinh viên, nhiệt tình"
+    },
+    "50": {
+      "comment_id": 50,
+      "sentiment": "Positive",
+      "score": 0.95,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "gala, chuyên nghiệp, tự hào"
+    },
+    "51": {
+      "comment_id": 51,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "kỹ năng mềm, câu lạc bộ, trải nghiệm tuyệt vời"
+    },
+    "52": {
+      "comment_id": 52,
+      "sentiment": "Negative",
+      "score": -0.9,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "quan liêu, điểm rèn luyện, bức xúc"
+    },
+    "53": {
+      "comment_id": 53,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "giấy xác nhận, chậm trễ, thái độ"
+    },
+    "54": {
+      "comment_id": 54,
+      "sentiment": "Negative",
+      "score": -0.85,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "minh chứng, điểm rèn luyện, bất mãn"
+    },
+    "55": {
+      "comment_id": 55,
+      "sentiment": "Negative",
+      "score": -0.75,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "check-in, lộn xộn, mệt mỏi"
+    },
+    "56": {
+      "comment_id": 56,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "câu lạc bộ, link đăng ký, ghi-ta"
+    },
+    "57": {
+      "comment_id": 57,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "điểm rèn luyện, hạn chót, minh chứng"
+    },
+    "58": {
+      "comment_id": 58,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "thẻ sinh viên, lịch tiếp, làm lại thẻ"
+    },
+    "59": {
+      "comment_id": 59,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "ảnh sự kiện, album, tải về"
+    },
+    "60": {
+      "comment_id": 60,
+      "sentiment": "Positive",
+      "score": 0.9,
+      "topic": "Khác",
+      "keywords": "kỷ niệm thành lập, phát triển vững mạnh"
+    },
+    "61": {
+      "comment_id": 61,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Trải nghiệm sinh viên",
+      "keywords": "kỷ niệm, thanh xuân, cựu sinh viên"
+    },
+    "62": {
+      "comment_id": 62,
+      "sentiment": "Positive",
+      "score": 0.8,
+      "topic": "Khác",
+      "keywords": "thủ tục hành chính, minh bạch, chuyển đổi số"
+    },
+    "63": {
+      "comment_id": 63,
+      "sentiment": "Positive",
+      "score": 0.7,
+      "topic": "Khác",
+      "keywords": "chúc mừng năm mới, thầy cô, sức khỏe"
+    },
+    "64": {
+      "comment_id": 64,
+      "sentiment": "Negative",
+      "score": -0.8,
+      "topic": "Khác",
+      "keywords": "vệ sinh an toàn thực phẩm, đau bụng, cảnh báo"
+    },
+    "65": {
+      "comment_id": 65,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Khác",
+      "keywords": "kẹt xe, giao thông, nguy hiểm"
+    },
+    "66": {
+      "comment_id": 66,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Khác",
+      "keywords": "an ninh, mất đồ, bất an"
+    },
+    "67": {
+      "comment_id": 67,
+      "sentiment": "Negative",
+      "score": -0.7,
+      "topic": "Khác",
+      "keywords": "lỗi đăng nhập, thủ tục hành chính, phiền hà"
+    },
+    "68": {
+      "comment_id": 68,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "văn phòng một cửa, lịch làm việc"
+    },
+    "69": {
+      "comment_id": 69,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "ở ghép, phòng trọ, rao vặt"
+    },
+    "70": {
+      "comment_id": 70,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "lịch làm việc, hành chính, nghỉ lễ"
+    },
+    "71": {
+      "comment_id": 71,
+      "sentiment": "Neutral",
+      "score": 0.0,
+      "topic": "Khác",
+      "keywords": "việc làm thêm, tuyển nhân viên, part-time"
+    }
+  },
+  "ext_withctx_time": 11.767522399999962,
+  "ext_withctx_fallback_count": 0
+}

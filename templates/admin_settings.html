@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cấu hình AI — Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS (local) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/impeccable-theme.css') }}?v=2.1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_settings.css') }}?v=1.0">
+</head>
+<body class="admin-shell">
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar" aria-label="Điều hướng quản trị">
+        <div class="sb-brand">
+            <div class="sb-mark" aria-hidden="true"><i class="fas fa-brain"></i></div>
+            <div class="sb-brand-text">
+                <strong>Bảng quản trị</strong>
+                <span>AI Agent</span>
+            </div>
+        </div>
+        <nav class="sb-nav">
+            <a href="/admin/dashboard" class="nav-item"><i class="fas fa-users"></i> Người dùng</a>
+            <a href="/admin/dashboard" class="nav-item"><i class="fas fa-chart-line"></i> Phân tích AI</a>
+            <a href="/admin/dashboard" class="nav-item"><i class="fas fa-database"></i> Dữ liệu</a>
+            <a href="/admin/dashboard" class="nav-item"><i class="fas fa-comments"></i> Phiên phân tích</a>
+            <a href="/admin/feedbacks" class="nav-item"><i class="fas fa-star"></i> Phản hồi</a>
+            <a href="/admin/settings" class="nav-item active"><i class="fas fa-sliders"></i> Cấu hình AI</a>
+        </nav>
+        <div class="sb-footer">
+            <a href="{{ url_for('ai.dashboard') }}" class="back-btn"><i class="fas fa-arrow-left"></i> Về Dashboard</a>
+        </div>
+    </aside>
+
+    <!-- AI Background canvas -->
+    <canvas id="ai-canvas"></canvas>
+
+    <main class="app-main">
+        <div class="main-inner">
+            <header class="main-header">
+                <h1><i class="fas fa-sliders"></i> Cấu hình tham số AI</h1>
+                <p>Tinh chỉnh hành vi, phong cách và giới hạn phản hồi của AI Agent</p>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}{% for cat, msg in messages %}
+            <div class="flash {{ cat }}">
+                <i class="fas fa-{% if cat == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                {{ msg }}
+            </div>
+            {% endfor %}{% endif %}
+            {% endwith %}
+
+            <form action="/admin/settings" method="POST" style="margin-bottom: 2.5rem;">
+                <input type="hidden" name="config_type" value="model">
+                <div style="margin-bottom: 1rem; font-weight: 700; color: var(--text); font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-brain" style="color: var(--brand);"></i> Cấu hình Mô hình & Prompt
+                </div>
+                <div class="config-bento">
+                    <!-- Temperature -->
+                    <div class="config-card">
+                        <div class="config-card-header">
+                            <div class="config-icon amber"><i class="fas fa-thermometer-half"></i></div>
+                            <div>
+                                <div class="config-card-title">Độ sáng tạo (Temperature)</div>
+                            </div>
+                        </div>
+                        <div class="config-card-desc">0.0 = chính xác &amp; có thể dự đoán / 1.0 = sáng tạo &amp; đa dạng</div>
+                        <div class="range-row">
+                            <input type="range" name="temperature" id="tempRange" min="0" max="1" step="0.1"
+                                value="{{ configs.get('Temperature', 0.7) }}"
+                                oninput="document.getElementById('tempVal').innerText=this.value">
+                            <div class="range-val" id="tempVal">{{ configs.get('Temperature', 0.7) }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Max Tokens -->
+                    <div class="config-card">
+                        <div class="config-card-header">
+                            <div class="config-icon purple"><i class="fas fa-text-width"></i></div>
+                            <div>
+                                <div class="config-card-title">Độ dài tối đa (Max Tokens)</div>
+                            </div>
+                        </div>
+                        <div class="config-card-desc">Số token tối đa mỗi câu trả lời (256 – 8192)</div>
+                        <input type="number" name="max_tokens" min="256" max="8192" step="256"
+                            value="{{ configs.get('MaxTokens', 2048) }}">
+                    </div>
+
+                    <!-- System Prompt -->
+                    <div class="config-card" style="grid-column: 1 / -1;">
+                        <div class="config-card-header">
+                            <div class="config-icon teal"><i class="fas fa-brain"></i></div>
+                            <div style="flex:1">
+                                <div class="config-card-title">Prompt Mẫu (System Prompt)</div>
+                            </div>
+                            {% if configs.get('DefaultPrompt') %}
+                            <span style="display:inline-flex;align-items:center;gap:5px;padding:.25rem .75rem;background:var(--aas);border:1px solid var(--brand-glow);border-radius:20px;font-size:.72rem;font-weight:700;color:var(--aa);">
+                                <i class="fas fa-circle" style="font-size:.45rem"></i> Đang hoạt động
+                            </span>
+                            {% else %}
+                            <span style="display:inline-flex;align-items:center;gap:5px;padding:.25rem .75rem;background:oklch(97% .03 25);border:1px solid oklch(.88 .06 25);border-radius:20px;font-size:.72rem;font-weight:700;color:oklch(.45 .15 25);">
+                                <i class="fas fa-circle" style="font-size:.45rem"></i> Chưa đặt
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div class="config-card-desc" style="margin-bottom:.75rem">
+                            <strong style="color:var(--text)">⚠️ Lưu ý:</strong> Đây là <em>system instruction ẩn</em> — AI sẽ tuân theo nhưng người dùng <strong>không nhìn thấy</strong> nó trong chat. Nó định hướng <em>phong cách &amp; vai trò</em> của AI khi trả lời. Chọn mẫu nhanh hoặc tự soạn:
+                        </div>
+                        <div class="presets">
+                            <button type="button" class="preset-chip" onclick="setPrompt('analyst')">📊 Chuyên gia phân tích</button>
+                            <button type="button" class="preset-chip" onclick="setPrompt('concise')">⚡ Ngắn gọn</button>
+                            <button type="button" class="preset-chip" onclick="setPrompt('detailed')">📝 Chi tiết</button>
+                            <button type="button" class="preset-chip" onclick="setPrompt('vi')">🇻🇳 Tiếng Việt thuần</button>
+                        </div>
+                        <textarea name="system_prompt" id="system-prompt" rows="6"
+                            placeholder="Ví dụ: Bạn là chuyên gia phân tích dữ liệu. Luôn trả lời bằng tiếng Việt, ngắn gọn và chuyên nghiệp.">{{ configs.get('DefaultPrompt', '') }}</textarea>
+                    </div>
+                </div>
+
+                <div class="save-row">
+                    <button type="submit" class="btn-save" id="saveModelBtn">
+                        <i class="fas fa-floppy-disk"></i> Lưu cấu hình AI
+                    </button>
+                </div>
+            </form>
+
+            <form action="/admin/settings" method="POST">
+                <input type="hidden" name="config_type" value="api_keys">
+                <div style="margin-bottom: 1rem; font-weight: 700; color: var(--text); font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-key" style="color: var(--brand);"></i> Quản lý API Keys
+                </div>
+                <div class="config-bento" style="display: block;">
+                    <!-- API Keys -->
+                    <div class="config-card">
+                        <div class="config-card-header">
+                            <div class="config-icon" style="background:var(--brand-subtle);color:var(--brand)"><i class="fas fa-key"></i></div>
+                            <div>
+                                <div class="config-card-title">Gemini API Keys</div>
+                            </div>
+                        </div>
+                        <div class="config-card-desc">Nhập danh sách API Keys (Mỗi key 1 dòng). Hệ thống sẽ tự xoay vòng khi hết quota.</div>
+                        <textarea name="api_keys" rows="3" placeholder="AIzaSy...&#10;AIzaSy...">{{ configs.get('APIKeys', '') }}</textarea>
+                    </div>
+                </div>
+
+                <div class="save-row">
+                    <button type="submit" class="btn-save" id="saveKeysBtn" style="background: linear-gradient(135deg, oklch(60% 0.15 250), oklch(50% 0.15 250)); box-shadow: 0 4px 12px oklch(60% 0.15 250 / 0.3);">
+                        <i class="fas fa-floppy-disk"></i> Lưu API Keys
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin_settings.js') }}?v=1.0"></script>
+    <script src="{{ url_for('static', filename='js/theme-toggle.js') }}?v=1.0"></script>
+    <!-- Bootstrap JS (local) -->
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* Gemini-inspired Shared View Styling */
+:root {
+    --gemini-bg: #ffffff;
+    --gemini-text: #1f1f1f;
+    --gemini-muted: #5f6368;
+    --gemini-blue: #1a73e8;
+    --gemini-blue-hover: #1557b0;
+    --gemini-border: #e3e3e3;
+    --gemini-user-bubble: #f0f4f8;
+}
+
+body.gemini-style {
+    background-color: var(--gemini-bg);
+    color: var(--gemini-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.gemini-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.gemini-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    margin-bottom: 40px;
+}
+
+.brand-text {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--gemini-text);
+}
+
+.user-avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    background-color: #a50e0e; /* Red as in screenshot */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Share Info Section */
+.share-info {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.session-title {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+}
+
+.session-url {
+    font-size: 0.95rem;
+    color: var(--gemini-blue);
+    margin-bottom: 8px;
+    word-break: break-all;
+}
+
+.session-meta {
+    font-size: 0.85rem;
+    color: var(--gemini-muted);
+}
+
+/* Chat Thread */
+.chat-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-bottom: 80px;
+}
+
+.gemini-msg {
+    display: flex;
+    gap: 20px;
+}
+
+.msg-icon {
+    width: 24px;
+    padding-top: 4px;
+    font-size: 1.2rem;
+    color: var(--gemini-muted);
+    flex-shrink: 0;
+}
+
+.msg-content-wrap {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+/* User Bubble Style */
+.msg-user .markdown-body {
+    background-color: var(--gemini-user-bubble);
+    padding: 16px 24px;
+    border-radius: 24px;
+    display: inline-block;
+}
+
+/* AI Icon specific */
+.msg-ai .fa-sparkles {
+    /* Gemini sparkles color gradient simulation */
+    color: #4285f4;
+}
+
+/* Markdown and Content */
+.markdown-body {
+    font-size: 1.05rem;
+    color: var(--gemini-text);
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+}
+
+.markdown-body p {
+    margin-bottom: 1em;
+}
+
+.markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+}
+
+.markdown-body th, .markdown-body td {
+    border: 1px solid var(--gemini-border);
+    padding: 12px;
+    text-align: left;
+}
+
+.markdown-body th {
+    background-color: #f8f9fa;
+}
+
+.shared-chart {
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gemini-border);
+    max-width: 100%;
+}
+
+.shared-chart img {
+    width: 100%;
+    display: block;
+}
+
+/* Bottom Action */
+.continue-action {
+    text-align: center;
+    padding: 40px 0 60px;
+    border-top: 1px solid var(--gemini-border);
+}
+
+.btn-continue {
+    display: inline-block;
+    background-color: #0b57d0; /* Exact Gemini blue */
+    color: white;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+    margin-bottom: 24px;
+}
+
+.btn-continue:hover {
+    background-color: var(--gemini-blue-hover);
+    color: white;
+}
+
+.disclaimer {
+    font-size: 0.75rem;
+    color: var(--gemini-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Responsiveness */
+@media (max-width: 600px) {
+    .session-title { font-size: 1.8rem; }
+    .gemini-msg { gap: 12px; }
+    .msg-icon { font-size: 1rem; }
+}

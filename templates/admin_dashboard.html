@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — AI Agent</title>
+    <!-- Bootstrap CSS (local) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/impeccable-theme.css') }}?v=2.1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dashboard.css') }}?v=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="admin-shell">
+    <div class="mobile-bar">
+        <button type="button" id="sidebarToggle" aria-expanded="false" aria-controls="adminSidebar">Menu</button>
+        <span style="font-weight:600;font-size:0.875rem;">AI Admin</span>
+        <span style="width:4rem;"></span>
+    </div>
+
+    <aside class="app-sidebar" id="adminSidebar" aria-label="Điều hướng quản trị">
+        <div class="sb-brand">
+            <div class="sb-mark" aria-hidden="true"><i class="fas fa-brain"></i></div>
+            <div class="sb-brand-text">
+                <strong>Bảng quản trị</strong>
+                <span>AI Agent</span>
+            </div>
+        </div>
+        <nav class="sb-nav" aria-label="Mục chính">
+            <a href="#" class="nav-item active" data-tab="users" onclick="showTab('users'); return false;"><i
+                    class="fas fa-users"></i> Người dùng</a>
+            <a href="#" class="nav-item" data-tab="stats" onclick="showTab('stats'); return false;"><i
+                    class="fas fa-chart-line"></i> Phân tích AI</a>
+            <a href="#" class="nav-item" data-tab="files" onclick="showTab('files'); return false;"><i
+                    class="fas fa-database"></i> Dữ liệu</a>
+            <a href="#" class="nav-item" data-tab="sessions" onclick="showTab('sessions'); return false;"><i
+                    class="fas fa-comments"></i> Phiên phân tích</a>
+            <a href="/admin/feedbacks" class="nav-item"><i class="fas fa-star"></i> Phản hồi</a>
+            <a href="/admin/settings" class="nav-item"><i class="fas fa-sliders"></i> Cấu hình AI</a>
+            <a href="/agent/dashboard" class="nav-item" style="color:var(--admin-accent);"><i class="fas fa-network-wired"></i> Điều hành AI Agent</a>
+        </nav>
+        <div class="sb-footer">
+            <a href="/agent/dashboard" class="back-btn" style="margin-bottom:8px;background:rgba(13,148,136,0.15);color:var(--admin-accent);border:1px solid rgba(13,148,136,0.3);"><i class="fas fa-network-wired"></i> Điều hành AI Agent</a>
+            <a href="{{ url_for('ai.dashboard') }}" class="back-btn"><i class="fas fa-arrow-left"></i> Về Dashboard</a>
+        </div>
+    </aside>
+
+    <main class="app-main" id="mainContent">
+        <div class="main-inner">
+            <header class="main-header">
+                <h1>Bảng điều khiển quản trị</h1>
+                <p>Theo dõi người dùng, mức sử dụng token và hiệu năng phân tích AI trên một màn hình.</p>
+            </header>
+
+            <section class="kpi-panel" aria-label="Chỉ số nhanh">
+                <div>
+                    <div class="kpi-label">Người dùng</div>
+                    <div class="kpi-value">{{ total_users }}</div>
+                    <div class="kpi-hint">Tài khoản đã đăng ký</div>
+                </div>
+                <div>
+                    <div class="kpi-label">Token đã dùng</div>
+                    <div class="kpi-value">{{ "{:,}".format(total_tokens) }}</div>
+                    <div class="kpi-hint">Tích lũy hệ thống</div>
+                </div>
+                <div>
+                    <div class="kpi-label">Yêu cầu phân tích</div>
+                    <div class="kpi-value">{{ total_requests }}</div>
+                    <div class="kpi-hint">Số lần gọi mô hình</div>
+                </div>
+            </section>
+
+            <div id="tab-users" class="tab-pane active" role="tabpanel">
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <div><i class="fas fa-users"></i> Danh sách người dùng</div>
+                    </div>
+                    
+                    <!-- Callout Alert cho việc đổi quyền -->
+                    <div id="userRoleAlertContainer" style="display: none; margin: 15px; padding: 12px 16px; border-radius: var(--radius-sm); background: rgba(13, 148, 136, 0.1); border: 1px solid var(--admin-accent); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; box-shadow: var(--shadow-sm);">
+                        <div style="display: flex; align-items: center; gap: 10px; font-weight: 500;">
+                            <i class="fas fa-info-circle" id="userRoleAlertIcon" style="color: var(--admin-accent); font-size: 1.2rem;"></i>
+                            <span id="userRoleAlertMessage" style="color: var(--text);"></span>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" id="confirmRoleBtn" class="btn-sm btn-admin" style="padding: 6px 14px; background: var(--admin-accent); color: white; border: none; cursor: pointer;">Xác nhận</button>
+                            <button type="button" onclick="hideUserRoleAlert()" class="btn-sm" style="padding: 6px 14px; background: #e2e8f0; color: #334155; border: none; cursor: pointer;">Hủy</button>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Họ tên</th>
+                                <th>Email</th>
+                                <th>Quyền</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td style="color:var(--muted);">#{{ user.UserID }}</td>
+                                <td style="font-weight:600;">{{ user.FullName }}</td>
+                                <td>{{ user.Email }}</td>
+                                <td>
+                                    <span
+                                        class="badge {% if user.Role == 'Admin' %}badge-admin{% else %}badge-user{% endif %}">
+                                        {{ user.Role }}
+                                    </span>
+                                </td>
+                                <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                                    <button type="button" onclick="updateRole('{{ user.UserID }}', 'Admin')"
+                                        class="btn-sm btn-admin">Admin</button>
+                                    <button type="button" onclick="updateRole('{{ user.UserID }}', 'User')"
+                                        class="btn-sm btn-user-r">User</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-stats" class="tab-pane" role="tabpanel">
+                <section class="analytics-region" aria-labelledby="analytics-heading">
+                    <div class="section-label" id="analytics-heading">Phân tích dữ liệu AI</div>
+                    <div class="charts-bento">
+                        <article class="chart-panel chart-panel--lead">
+                            <h2><i class="fas fa-wave-square"></i> Người dùng mới (7 ngày)</h2>
+                            <div class="chart-canvas-wrap">
+                                <canvas id="userChart" aria-label="Biểu đồ người dùng mới"></canvas>
+                            </div>
+                        </article>
+                        <article class="chart-panel chart-panel--aside">
+                            <h2><i class="fas fa-chart-pie"></i> Xử lý file</h2>
+                            <div class="chart-canvas-wrap">
+                                <canvas id="fileChart" aria-label="Biểu đồ trạng thái file"></canvas>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Thống kê token của từng người dùng -->
+                    <div class="table-card" style="margin-top: 24px;">
+                        <div class="table-card-header">
+                            <div><i class="fas fa-coins" style="color: var(--admin-accent); margin-right: 8px;"></i> Mức tiêu thụ Token theo Người dùng</div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Người dùng</th>
+                                    <th>Email</th>
+                                    <th>Số yêu cầu</th>
+                                    <th>Token đã sử dụng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in user_token_stats %}
+                                <tr>
+                                    <td style="color:var(--muted);">#{{ row[0] }}</td>
+                                    <td style="font-weight:600;">{{ row[2] }} ({{ row[1] }})</td>
+                                    <td>{{ row[3] }}</td>
+                                    <td>
+                                        <span class="badge badge-user">{{ row[5] }} yêu cầu</span>
+                                    </td>
+                                    <td style="font-weight:700; color: var(--admin-accent);">
+                                        {{ "{:,}".format(row[4]) }} token
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div id="tab-files" class="tab-pane" role="tabpanel">
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <div><i class="fas fa-database"></i> Tệp tin hệ thống</div>
+                        <button type="button" onclick="bulkDeleteFiles()" id="bulkDeleteBtn" class="btn-sm btn-danger"
+                            style="display: none;">
+                            <i class="fas fa-trash-sweep"></i> Xóa đã chọn
+                        </button>
+                    </div>
+
+                    <!-- Callout Alert cho việc xóa -->
+                    <div id="deleteAlertContainer" style="display: none; margin: 15px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--admin-danger-soft); border: 1px solid var(--admin-danger); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; box-shadow: var(--shadow-sm);">
+                        <div style="display: flex; align-items: center; gap: 10px; font-weight: 500;">
+                            <i class="fas fa-exclamation-circle" id="deleteAlertIcon" style="color: var(--admin-danger); font-size: 1.2rem;"></i>
+                            <span id="deleteAlertMessage" style="color: var(--text);"></span>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" id="confirmDeleteBtn" class="btn-sm btn-danger" style="padding: 6px 14px;">Xác nhận</button>
+                            <button type="button" onclick="hideDeleteAlert()" class="btn-sm" style="padding: 6px 14px;">Hủy</button>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;"><input type="checkbox" id="selectAll"
+                                        onclick="toggleSelectAll()" aria-label="Chọn tất cả"></th>
+                                <th>ID</th>
+                                <th>Tên file</th>
+                                <th>Người tải</th>
+                                <th>Ngày tải</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fileTableBody">
+                            {% for file in files %}
+                            <tr>
+                                <td><input type="checkbox" class="file-checkbox" value="{{ file.FileID }}"
+                                        onchange="updateBulkBtn()" aria-label="Chọn file"></td>
+                                <td style="color:var(--muted);">#{{ file.FileID }}</td>
+                                <td><i class="fas fa-file-excel" style="color:var(--admin-success);margin-right:8px;"
+                                        aria-hidden="true"></i>{{ file.FileName }}</td>
+                                <td>{{ file.FullName }}</td>
+                                <td>{{ file.UploadDate.strftime('%d/%m/%Y') }}</td>
+                                <td>
+                                    <button type="button" onclick="deleteFile('{{ file.FileID }}')"
+                                        class="btn-sm btn-danger" aria-label="Xóa file"><i
+                                            class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-sessions" class="tab-pane" role="tabpanel">
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <div><i class="fas fa-comments"></i> Lịch sử phiên phân tích</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tiêu đề</th>
+                                <th>Người dùng</th>
+                                <th>File</th>
+                                <th>Thời gian</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sess in sessions %}
+                            <tr>
+                                <td style="color:var(--muted);">#{{ sess[0] }}</td>
+                                <td
+                                    style="font-weight:600;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                    {{ sess[1] or 'Chưa đặt tên' }}</td>
+                                <td>{{ sess[2] }}</td>
+                                <td style="color:var(--admin-success);">{{ sess[3] or 'N/A' }}</td>
+                                <td style="color:var(--muted);white-space:nowrap;">{{
+                                    sess[4].strftime('%H:%M %d/%m/%Y') }}
+                                </td>
+                                <td style="display:flex;gap:6px;">
+                                    <button type="button" onclick="viewChat('{{ sess[0] }}')" class="btn-sm btn-info"><i
+                                            class="fas fa-eye" aria-hidden="true"></i> Xem</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="chatModalTitle"><i class="fas fa-comments" style="color:var(--admin-accent);margin-right:8px;"
+                        aria-hidden="true"></i>Chi tiết hội thoại</h3>
+                <button type="button" class="modal-close" onclick="closeModal()" aria-label="Đóng"><i
+                        class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="chatContent">
+                <p style="color:var(--muted);text-align:center;">Đang tải...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='js/admin_dashboard.js') }}?v=1.0"></script>
+    <script src="{{ url_for('static', filename='js/theme-toggle.js') }}?v=1.0"></script>
+    <!-- Bootstrap JS (local) -->
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+
+</html>

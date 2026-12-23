@@ -1,0 +1,31 @@
+{
+  "is_valid": true,
+  "total_records": 1092,
+  "valid_records": 1092,
+  "empty_text_records": 0,
+  "duplicate_records": 75,
+  "duplicate_texts": 75,
+  "invalid_sentiment_records": 0,
+  "invalid_classification_records": 0,
+  "sentiment_distribution": {
+    "0": 693,
+    "1": 221,
+    "2": 171,
+    "3": 7
+  },
+  "classification_distribution": {
+    "0": 9,
+    "1": 2,
+    "2": 353,
+    "3": 468,
+    "4": 91,
+    "5": 33,
+    "6": 14,
+    "7": 12,
+    "8": 96,
+    "9": 14
+  },
+  "issues": [
+    "Phát hiện 75 bản ghi trùng lặp hoàn toàn (cả Text, Sentiment, Classification)."
+  ]
+}

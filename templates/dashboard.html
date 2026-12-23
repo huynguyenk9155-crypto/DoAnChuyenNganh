@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Analytics — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Bootstrap CSS (local) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/impeccable-theme.css') }}?v=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}?v=1.0">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sb-header">
+            <div class="sb-brand">
+                <div class="sb-logo"><i class="fas fa-brain" style="color:#fff;"></i></div>
+                <span class="sb-title">Lịch sử Chat</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+                <button class="toggle-btn" onclick="toggleBulkMode()" title="Chọn nhiều" id="bulkToggleBtn"><i
+                        class="fas fa-check-square"></i></button>
+                <button class="toggle-btn" onclick="toggleSidebar()"><i class="fas fa-angle-left"></i></button>
+            </div>
+        </div>
+        <div class="bulk-opts" id="bulkOpts">
+            <button class="bulk-btn bulk-btn-cancel" onclick="toggleBulkMode()">Hủy</button>
+            <span id="bulkCount" style="font-size:0.8rem;color:#b91c1c;font-weight:600;">0 đã chọn</span>
+            <button class="bulk-btn bulk-btn-danger" onclick="executeBulkDelete()"><i class="fas fa-trash"></i>
+                Xóa</button>
+        </div>
+        <div class="sb-body" id="historyList"></div>
+        <div class="sb-footer">
+            <div class="user-info">
+                <div class="user-avatar">{{ session['username'][0]|upper if session['username'] else 'U' }}</div>
+                <div style="overflow:hidden;">
+                    <div
+                        style="font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                        {{ session['username'] }}</div>
+                    <div style="font-size:.72rem;color:var(--muted);">Người dùng</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <nav class="navbar">
+            <div class="nav-left">
+                <button class="toggle-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <span style="font-weight:700;font-size:1rem;">AI Agent <span
+                        style="color:var(--green);">Analytics</span></span>
+            </div>
+            <div class="nav-right">
+                <!-- Nút phản hồi trải nghiệm -->
+                <button onclick="openFeedbackModal()" id="feedbackNavBtn"
+                    style="font-size:.82rem;color:#7c3aed;background:#f5f3ff;border:1px solid #ddd6fe;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-family:inherit;transition:.2s;"
+                    title="Gửi phản hồi trải nghiệm">
+                    <i class="fas fa-star"></i> Phản hồi
+                </button>
+                <a href="/agent/dashboard" id="agentHubNavBtn" class="agent-nav-badge"
+                    style="font-size:.82rem;color:#0d9488;background:#f0fdfa;border:1px solid #99f6e4;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;text-decoration:none;transition:.2s;"
+                    title="Trung tâm điều hành và tích hợp AI Agent">
+                    <i class="fas fa-network-wired"></i> Điều hành AI Agent
+                </a>
+                <a href="{{ url_for('admin.dashboard') }}" class="admin-badge"><i class="fas fa-shield-halved"></i> Quản
+                    trị</a>
+                <span class="username-tag">{{ session['username'] }}</span>
+                <a href="{{ url_for('auth.logout') }}" class="logout-btn"><i
+                        class="fas fa-arrow-right-from-bracket"></i> Thoát</a>
+            </div>
+        </nav>
+
+        <div class="content">
+            <!-- UPLOAD -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-file-import"></i> Nạp dữ liệu hệ thống</div>
+                <form action="{{ url_for('ai.upload_file') }}" method="POST" enctype="multipart/form-data">
+                    <div class="upload-row">
+                        <div class="file-input-wrap">
+                            <input type="file" name="file" class="form-control-file" accept=".csv,.xlsx,.xls" required>
+                        </div>
+                        <button type="submit" class="btn btn-green"><i class="fas fa-wand-magic-sparkles"></i> Phân
+                            tích</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ★ CLEANING REPORT (Phase 1) -->
+            {% if cleaning_report and cleaning_report.status != 'clean' %}
+            <div class="card" id="cleaning-report-card" style="border-left:4px solid #10a37f;">
+                <div class="card-title"
+                    style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;"
+                    onclick="document.getElementById('cleaningDetails').classList.toggle('open')">
+                    <div><i class="fas fa-broom" style="color:#10a37f"></i> Lọc dữ liệu rác</div>
+                    <span style="font-size:.82rem;color:var(--green);font-weight:700;">{{ cleaning_report.summary
+                        }}</span>
+                </div>
+                <div class="cleaning-details" id="cleaningDetails">
+                    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px;">
+                        <div style="font-size:.82rem;color:var(--muted)"><strong>{{
+                                cleaning_report.rows_before|default(0) }}</strong> dòng gốc → <strong
+                                style="color:#10a37f">{{ cleaning_report.rows_after|default(0) }}</strong> sau lọc</div>
+                        {% if cleaning_report.rows_removed > 0 %}<div style="font-size:.82rem;color:#ef4444"><i
+                                class="fas fa-trash"></i> Xóa {{ cleaning_report.rows_removed }} dòng rác</div>{% endif
+                        %}
+                        {% if cleaning_report.cols_removed > 0 %}<div style="font-size:.82rem;color:#f59e0b"><i
+                                class="fas fa-table-columns"></i> Xóa {{ cleaning_report.cols_removed }} cột rỗng</div>
+                        {% endif %}
+                    </div>
+                    {% for action in cleaning_report.actions %}
+                    <div
+                        style="padding:6px 12px;margin:4px 0;background:var(--surface);border-radius:8px;border:1px solid var(--border);font-size:.82rem;display:flex;align-items:center;gap:8px;">
+                        <i class="fas {{ action.icon }}" style="color:#10a37f;width:16px;text-align:center"></i>
+                        <span>{{ action.text }}</span>
+                        {% if action.detail %}<span style="color:var(--muted);font-size:.75rem">— {{ action.detail
+                            }}</span>{% endif %}
+                    </div>
+                    {% endfor %}
+                    {% for warn in cleaning_report.warnings %}
+                    <div
+                        style="padding:6px 12px;margin:4px 0;background:#fef2f2;border-radius:8px;border:1px solid #fecaca;font-size:.82rem;display:flex;align-items:center;gap:8px;">
+                        <i class="fas {{ warn.icon }}" style="color:#ef4444;width:16px;text-align:center"></i>
+                        <span style="color:#991b1b">{{ warn.text }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% elif cleaning_report and cleaning_report.status == 'clean' %}
+            <div class="card"
+                style="border-left:4px solid #10a37f;padding:14px 20px;display:flex;align-items:center;gap:10px;">
+                <i class="fas fa-check-circle" style="color:#10a37f;font-size:1.1rem"></i>
+                <span style="font-size:.88rem;font-weight:600;color:#10a37f">{{ cleaning_report.summary }}</span>
+            </div>
+            {% endif %}
+
+            <!-- DATA TABLE -->
+            <div id="data-section" class="card" style="display:{% if table_html %}block{% else %}none{% endif %};">
+                <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+                    <div><i class="fas fa-table"></i> Dữ liệu trích xuất</div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn"
+                            style="background:rgba(255,255,255,0.08);color:var(--text);padding:8px 12px;font-size:0.8rem;"
+                            onclick="showShareModal()"><i class="fas fa-share-nodes"></i> Chia sẻ</button>
+                    </div>
+                </div>
+                <div id="excel-table-content" class="table-wrap">
+                    {% if table_html %}{{ table_html | safe }}{% endif %}
+                </div>
+                <div class="table-info" id="tableInfo"
+                    style="display:{% if table_html %}block{% else %}none{% endif %};">
+                    <i class="fas fa-circle-info" style="color:var(--green);"></i>
+                    <span id="rowCountLabel">Đang tải...</span>
+                </div>
+
+                <!-- SMART CHART SECTION -->
+                <div id="chart-content" class="charts-section"
+                    style="display:{% if chart_path or extra_charts %}block{% else %}none{% endif %};">
+
+                    <!-- Badge loại biểu đồ -->
+                    {% if chart_type_chosen and chart_type_chosen != 'none' %}
+                    <div class="charts-header">
+                        <span class="chart-type-badge">
+                            {% if chart_type_chosen == 'pie' %}🥧 Pie Chart
+                            {% elif chart_type_chosen in ['bar_count','bar_agg'] %}📊 Bar Chart
+                            {% elif chart_type_chosen == 'line' %}📈 Line Chart
+                            {% elif chart_type_chosen == 'hist' %}📉 Histogram
+                            {% elif chart_type_chosen == 'multi_bar' %}📊 Multi-Bar
+                            {% else %}📊 Auto Chart{% endif %}
+                        </span>
+                        {% if chart_reason %}
+                        <span class="chart-reason-tag">💡 {{ chart_reason }}</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Grid biểu đồ -->
+                    <div class="charts-grid">
+                        {% if chart_path %}
+                        <div class="chart-card">
+                            <img src="{{ chart_path }}" alt="Biểu đồ chính" onclick="openLightbox(this.src)">
+                            <div class="chart-caption"><i class="fas fa-chart-pie"></i> Biểu đồ phân tích chính</div>
+                        </div>
+                        {% endif %}
+
+                        {% if extra_charts %}
+                        {% for ec in extra_charts %}
+                        <div class="chart-card">
+                            <img src="{{ ec }}" alt="Biểu đồ bổ sung" onclick="openLightbox(this.src)">
+                            <div class="chart-caption"><i class="fas fa-chart-bar"></i> Biểu đồ bổ sung</div>
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <!-- ★ CHART INSIGHTS (Phase 3) -->
+                    <div id="chart-insights" class="chart-insights-panel" {% if not chart_insights
+                        %}style="display:none" {% endif %}>
+                        {% if chart_insights %}
+                        <div style="font-size:.82rem;font-weight:700;color:var(--green);margin-bottom:8px;"><i
+                                class="fas fa-lightbulb"></i> Insight tự động</div>
+                        {% for insight in chart_insights %}
+                        <div style="font-size:.84rem;color:var(--text);padding:4px 0;line-height:1.5;">{{ insight | safe }}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- LIGHTBOX MODAL HTML -->
+                <div id="lightboxModal" onclick="this.style.display='none'">
+                    <span class="close-lightbox">&times;</span>
+                    <img id="lightboxImg">
+                </div>
+
+                <!-- ★ TEMPLATE SELECTOR + GENERATE REPORT (Phase 2 + 4) -->
+                <div class="report-gen-section" id="reportGenSection">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <span style="font-size:.85rem;font-weight:700;color:var(--text);"><i
+                                class="fas fa-file-lines"></i> Báo cáo AI:</span>
+                        <select id="templateSelect"
+                            style="padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;">
+                            <option value="full_analysis">📊 Phân tích Toàn diện</option>
+                            <option value="executive">📋 Tóm tắt </option>
+                            <option value="academic">🎓 Nghiên cứu </option>
+                            <option value="dashboard_kpi">📈 Dashboard KPI</option>
+                            <option value="quick_summary">⚡ Tóm tắt Nhanh</option>
+                            <option value="data_quality">🔍 Đánh giá Chất lượng Dữ liệu</option>
+                            <option value="comparative">⚖️ Phân tích So sánh</option>
+                            <option value="trend_forecast">🔮 Phân tích Xu hướng & Dự báo</option>
+                            <option value="customer_insight">👥 Thấu hiểu Hành vi (Insight)</option>
+                            <option value="financial_audit">💰 Kiểm toán & Hiệu quả Tài chính</option>
+                        </select>
+                        <select id="styleSelect"
+                            style="padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;">
+                            <option value="Kỹ thuật" {% if selected_style=='Kỹ thuật' %}selected{% endif %}>📊 Kỹ thuật
+                            </option>
+                            <option value="Quản lý" {% if selected_style=='Quản lý' %}selected{% endif %}>📋 Quản lý
+                            </option>
+                            <option value="Học thuật" {% if selected_style=='Học thuật' %}selected{% endif %}>🎓 Học
+                                thuật</option>
+                            <option value="Kinh doanh" {% if selected_style=='Kinh doanh' %}selected{% endif %}>💼 Kinh
+                                doanh</option>
+                            <option value="Phổ thông" {% if selected_style=='Phổ thông' %}selected{% endif %}>💬 Phổ
+                                thông</option>
+                        </select>
+                    </div>
+                    <!-- Ô nhập yêu cầu phân tích tự do -->
+                    <div style="margin-top:12px;">
+                        <textarea id="customInstruction" rows="2"
+                            placeholder="💡 Nhập yêu cầu cụ thể (VD: Phân tích doanh thu theo quý, so sánh chi nhánh A và B, tập trung vào chỉ số KPI...)"
+                            style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.85rem;color:var(--text);background:var(--surface);resize:vertical;outline:none;transition:.2s;line-height:1.5;"
+                            onfocus="this.style.borderColor='var(--green)';this.style.boxShadow='0 0 0 3px var(--green-glow)'"
+                            onblur="this.style.borderColor='';this.style.boxShadow=''"></textarea>
+                    </div>
+                    <div style="margin-top:10px;display:flex;align-items:center;gap:10px;">
+                        <button class="btn btn-green" id="btnGenReport" onclick="generateReport()"
+                            style="white-space:nowrap;">
+                            <i class="fas fa-wand-magic-sparkles"></i> Tạo báo cáo AI
+                        </button>
+                        <span style="font-size:.75rem;color:var(--muted);">Để trống = AI tự phân tích toàn bộ dữ
+                            liệu</span>
+                    </div>
+                    <div id="reportLoading"
+                        style="display:none;padding:12px;text-align:center;color:var(--muted);font-size:.85rem;">
+                        <i class="fas fa-spinner fa-spin"></i> AI đang phân tích và tạo báo cáo... (có thể mất 10-30
+                        giây)
+                    </div>
+                </div>
+
+                <div class="export-row" id="exportRow">
+                    <span class="export-label">Xuất báo cáo:</span>
+                    <a href="{{ url_for('ai.export_report', format='word') }}" class="btn btn-word"><i
+                            class="fas fa-file-word"></i> Word (.docx)</a>
+                    <a href="{{ url_for('ai.export_report', format='pdf') }}" class="btn btn-export" target="_blank"><i
+                            class="fas fa-file-pdf"></i> PDF (.pdf)</a>
+                </div>
+            </div>
+
+            <!-- ERROR HINTS -->
+            <div class="hints-container">
+                {% if cleaning_hints %}
+                <button class="hints-toggle" id="hintsToggle" onclick="toggleHints()">
+                    <span style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        Gợi ý sửa lỗi dữ liệu ({{ cleaning_hints|length }})
+                    </span>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </button>
+                <div class="hints-body" id="hintsBody">
+                    <ul style="list-style:none; padding:0; margin:0;">
+                        {% for h in cleaning_hints %}
+                        <li
+                            style="margin-bottom:12px; padding:10px; background:var(--surface); border:1px solid var(--border); border-radius:8px;">
+                            <div>
+                                <i class="fas fa-circle-exclamation" style="color:var(--danger); margin-right:5px;"></i>
+                                <strong>Cột "{{ h.column }}":</strong> {{ h.issue }} &mdash; <em>Gợi ý: {{ h.action
+                                    }}</em>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% else %}
+                <div class="hints-success">
+                    <i class="fas fa-check-circle"></i>
+                    Dữ liệu đã chuẩn xác, không phát hiện lỗi cần sửa.
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- CHAT -->
+            <div id="chat-section" class="card"
+                style="display:{% if table_html %}flex{% else %}none{% endif %};flex-direction:column;">
+                <div class="card-title"><i class="fas fa-robot"></i> Trợ lý AI Phân Tích</div>
+                <div class="chat-box" id="chatBox" id="chat-container">
+                    <div id="chat-content">
+                        {% if ai_response %}
+                        <div class="bubble ai-bubble" style="max-width:100%;">
+                            <strong><i class="fas fa-robot"></i> AI Agent</strong>
+                            <div class="md-body"><!-- ai_md --></div>
+                        </div>
+                        <script>document.querySelector('.md-body').innerHTML = marked.parse({{ ai_response | tojson }});</script>
+                        {% else %}
+                        <div class="bubble ai-bubble">
+                            <strong><i class="fas fa-robot"></i> AI Agent</strong>
+                            Chào bạn! Upload file Excel để tôi phân tích, hoặc hỏi bất cứ điều gì.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                <!-- Quick Prompts -->
+                <div class="quick-prompts" id="quickPrompts"
+                    style="display:flex; gap:8px; padding:0 20px 10px; overflow-x:auto;">
+                    <button
+                        style="padding:6px 12px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap;"
+                        onmouseover="this.style.background='var(--brand-subtle)'; this.style.color='var(--brand)'; this.style.borderColor='var(--brand)'"
+                        onmouseout="this.style.background='var(--surface)'; this.style.color='var(--text)'; this.style.borderColor='var(--border)'"
+                        onclick="fillChat('Tóm tắt những thông tin quan trọng nhất từ dữ liệu này.')">📋 Tóm
+                        tắt</button>
+                    <button
+                        style="padding:6px 12px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap;"
+                        onmouseover="this.style.background='var(--brand-subtle)'; this.style.color='var(--brand)'; this.style.borderColor='var(--brand)'"
+                        onmouseout="this.style.background='var(--surface)'; this.style.color='var(--text)'; this.style.borderColor='var(--border)'"
+                        onclick="fillChat('Có xu hướng hay điểm bất thường nào trong dữ liệu không?')">📉 Tìm xu
+                        hướng</button>
+                    <button
+                        style="padding:6px 12px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap;"
+                        onmouseover="this.style.background='var(--brand-subtle)'; this.style.color='var(--brand)'; this.style.borderColor='var(--brand)'"
+                        onmouseout="this.style.background='var(--surface)'; this.style.color='var(--text)'; this.style.borderColor='var(--border)'"
+                        onclick="fillChat('Phân tích chi tiết và đưa ra đề xuất hành động.')">💡 Phân tích sâu</button>
+                </div>
+                <!-- Image Preview Area -->
+                <div id="chatImagePreviewArea" style="display: none; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; position: relative; animation: cardSlideUp 0.3s ease;">
+                    <div style="position: relative; width: 50px; height: 50px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border);">
+                        <img id="chatImagePreviewThumbnail" src="" style="width: 100%; height: 100%; object-fit: cover;">
+                        <button onclick="removeSelectedChatImage()" style="position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(15, 23, 42, 0.7); color: #fff; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 10px; transition: background 0.2s;" onmouseover="this.style.background='#ef4444'" onmouseout="this.style.background='rgba(15, 23, 42, 0.7)'" type="button" title="Xóa ảnh">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden;">
+                        <span id="chatImageName" style="font-size: .82rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;"></span>
+                        <span id="chatImageSize" style="font-size: .72rem; color: var(--muted);"></span>
+                    </div>
+                </div>
+
+                <div class="chat-input-row" style="align-items:center;">
+                    <!-- Model Selector -->
+                    <select id="aiModelSelect"
+                        style="padding:12px; border-radius:10px; border:1px solid var(--border); background:#f8fafc; color:var(--text); font-size:.85rem; font-weight:600; outline:none; margin-right:8px; cursor:pointer;">
+                        <option value="fast">⚡ AI Fast</option>
+                    </select>
+                    <!-- Attach Image Button -->
+                    <button id="btnAttachImage" class="btn" onclick="triggerImageUpload()" style="padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:.85rem; margin-right:8px; cursor:pointer; min-height:46px; width:46px; display:flex; align-items:center; justify-content:center;" type="button" title="Đính kèm ảnh từ máy tính">
+                        <i class="fas fa-image" style="font-size: 1.1rem;"></i>
+                    </button>
+                    <input type="file" id="chatImageInput" accept="image/*" style="display:none;" onchange="handleChatImageSelect(event)">
+                    
+                    <input type="text" id="userQuestion" class="form-control chat-input"
+                        placeholder="Nhập câu hỏi của bạn...">
+                    <button id="btnAsk" class="btn btn-green" onclick="askAI()"><i class="fas fa-paper-plane"></i>
+                        Gửi</button>
+                </div>
+                <div class="loading-msg" id="ai-loading"><i class="fas fa-spinner fa-spin"></i> AI đang phân tích...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div class="modal-overlay" id="feedbackModal">
+        <div class="custom-modal" style="max-width:500px;">
+            <div class="modal-header"
+                style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-radius:20px 20px 0 0;">
+                <i class="fas fa-star" style="color:#7c3aed;font-size:1.1rem;"></i>
+                <span style="color:#4c1d95;font-weight:700;">Phản hồi Trải nghiệm</span>
+            </div>
+            <div class="modal-body" style="padding:28px 28px 16px;">
+                <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px;line-height:1.6;">
+                    Đánh giá của bạn giúp chúng tôi <strong>cải thiện mô hình AI</strong> tốt hơn mỗi ngày! 🚀
+                </p>
+
+                <!-- STAR RATING -->
+                <div style="margin-bottom:20px;">
+                    <div style="font-size:.85rem;font-weight:600;color:#334155;margin-bottom:10px;">Mức độ hài lòng
+                        <span style="color:#ef4444;">*</span>
+                    </div>
+                    <div id="starRating" style="display:flex;gap:6px;">
+                        <button type="button" class="fb-star" data-star="1" onclick="setStar(1)"
+                            title="1 sao - Rất tệ"><i class="fas fa-star"></i></button>
+                        <button type="button" class="fb-star" data-star="2" onclick="setStar(2)" title="2 sao - Tệ"><i
+                                class="fas fa-star"></i></button>
+                        <button type="button" class="fb-star" data-star="3" onclick="setStar(3)"
+                            title="3 sao - Bình thường"><i class="fas fa-star"></i></button>
+                        <button type="button" class="fb-star" data-star="4" onclick="setStar(4)" title="4 sao - Tốt"><i
+                                class="fas fa-star"></i></button>
+                        <button type="button" class="fb-star" data-star="5" onclick="setStar(5)"
+                            title="5 sao - Xuất sắc"><i class="fas fa-star"></i></button>
+                    </div>
+                    <div id="starLabel"
+                        style="font-size:.82rem;color:#7c3aed;font-weight:600;margin-top:8px;height:18px;"></div>
+                </div>
+
+                <!-- CATEGORY -->
+                <div style="margin-bottom:16px;">
+                    <div style="font-size:.85rem;font-weight:600;color:#334155;margin-bottom:8px;">Danh mục phản hồi
+                    </div>
+                    <select id="feedbackCategory"
+                        style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--text);background:#fff;outline:none;transition:.2s;"
+                        onfocus="this.style.borderColor='#7c3aed'" onblur="this.style.borderColor=''">
+                        <option value="Chất lượng phân tích">🧠 Chất lượng phân tích AI</option>
+                        <option value="Tốc độ">⚡ Tốc độ phản hồi</option>
+                        <option value="Giao diện">🎨 Giao diện người dùng</option>
+                        <option value="Báo cáo">📄 Chất lượng báo cáo</option>
+                        <option value="Chức năng">🔧 Chức năng / Tính năng</option>
+                        <option value="Chung">💬 Chung</option>
+                    </select>
+                </div>
+
+                <!-- COMMENT -->
+                <div style="margin-bottom:8px;">
+                    <div style="font-size:.85rem;font-weight:600;color:#334155;margin-bottom:8px;">Nhận xét chi tiết
+                        <span style="color:var(--muted);font-weight:400;">(tuỳ chọn)</span>
+                    </div>
+                    <textarea id="feedbackComment" rows="3"
+                        placeholder="Mô tả trải nghiệm của bạn, gợi ý cải thiện AI hoặc báo cáo lỗi..."
+                        style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--text);background:#fff;resize:vertical;outline:none;transition:.2s;"
+                        onfocus="this.style.borderColor='#7c3aed'" onblur="this.style.borderColor=''"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer" style="background:#f5f3ff;border-radius:0 0 20px 20px;">
+                <button class="btn btn-cancel" onclick="closeFeedbackModal()">Hủy</button>
+                <button class="btn" id="btnSubmitFeedback" onclick="submitFeedback()"
+                    style="background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.3);">
+                    <i class="fas fa-paper-plane"></i> Gửi phản hồi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHARE MODAL -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="custom-modal">
+            <div class="modal-header"><i class="fas fa-link" style="color:var(--green);"></i> Chia sẻ Báo Cáo</div>
+            <div class="modal-body">
+                Gửi link này cho đồng nghiệp để họ có thể xem báo cáo phân tích chi tiết.
+                <div class="copy-box">
+                    <input type="text" id="shareLinkInput" class="copy-input" readonly>
+                    <button class="btn btn-green" onclick="copyShareLink()">Copy</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" onclick="closeShareModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INLINE ALERT: Rename -->
+    <div class="inline-alert-overlay" id="renameAlert">
+        <div class="inline-alert">
+            <div class="inline-alert-strip rename"></div>
+            <div class="inline-alert-header">
+                <div class="inline-alert-icon rename"><i class="fas fa-pen-to-square"></i></div>
+                <div>
+                    <div class="inline-alert-title">Đổi tên phiên chat</div>
+                    <div class="inline-alert-subtitle">Nhập tên mới cho cuộc trò chuyện</div>
+                </div>
+            </div>
+            <div class="inline-alert-body">
+                <input type="text" class="inline-alert-input" id="renameInput" placeholder="Nhập tên mới...">
+            </div>
+            <div class="inline-alert-footer">
+                <button class="ia-btn ia-btn-ghost" onclick="closeInlineAlert('renameAlert')"><i
+                        class="fas fa-xmark"></i> Hủy</button>
+                <button class="ia-btn ia-btn-primary" id="renameConfirmBtn"><i class="fas fa-check"></i> Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INLINE ALERT: Share -->
+    <div class="inline-alert-overlay" id="shareAlert">
+        <div class="inline-alert">
+            <div class="inline-alert-strip share"></div>
+            <div class="inline-alert-header">
+                <div class="inline-alert-icon share"><i class="fas fa-share-nodes"></i></div>
+                <div>
+                    <div class="inline-alert-title">Chia sẻ phiên chat</div>
+                    <div class="inline-alert-subtitle">Gửi link cho đồng nghiệp để xem báo cáo</div>
+                </div>
+            </div>
+            <div class="inline-alert-body">
+                <div class="inline-alert-link-box">
+                    <input type="text" class="inline-alert-link-input" id="shareAlertLink" readonly
+                        placeholder="Đang tạo link...">
+                    <button class="inline-alert-copy-btn" id="shareAlertCopyBtn" onclick="copyShareAlertLink()">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+            <div class="inline-alert-footer">
+                <button class="ia-btn ia-btn-ghost" onclick="closeInlineAlert('shareAlert')"><i
+                        class="fas fa-xmark"></i> Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INLINE ALERT: Delete -->
+    <div class="inline-alert-overlay" id="deleteAlert">
+        <div class="inline-alert">
+            <div class="inline-alert-strip delete"></div>
+            <div class="inline-alert-header">
+                <div class="inline-alert-icon delete"><i class="fas fa-trash-can"></i></div>
+                <div>
+                    <div class="inline-alert-title">Xác nhận xóa</div>
+                    <div class="inline-alert-subtitle">Hành động này không thể hoàn tác</div>
+                </div>
+            </div>
+            <div class="inline-alert-body">
+                <div class="inline-alert-warning">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <span>Xóa phiên này sẽ xóa toàn bộ lịch sử trò chuyện, dữ liệu phân tích và biểu đồ liên quan. Bạn
+                        có chắc chắn?</span>
+                </div>
+            </div>
+            <div class="inline-alert-footer">
+                <button class="ia-btn ia-btn-ghost" onclick="closeInlineAlert('deleteAlert')"><i
+                        class="fas fa-xmark"></i> Hủy</button>
+                <button class="ia-btn ia-btn-danger" id="deleteConfirmBtn"><i class="fas fa-trash"></i> Xóa vĩnh
+                    viễn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INLINE ALERT: Bulk Delete -->
+    <div class="inline-alert-overlay" id="bulkDeleteAlert">
+        <div class="inline-alert">
+            <div class="inline-alert-strip delete"></div>
+            <div class="inline-alert-header">
+                <div class="inline-alert-icon delete"><i class="fas fa-trash-can"></i></div>
+                <div>
+                    <div class="inline-alert-title">Xác nhận xóa nhiều phiên chat</div>
+                    <div class="inline-alert-subtitle">Hành động này không thể hoàn tác</div>
+                </div>
+            </div>
+            <div class="inline-alert-body">
+                <div class="inline-alert-warning">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <span id="bulkDeleteAlertMsg">Bạn có chắc muốn xóa các phiên chat đã chọn?</span>
+                </div>
+            </div>
+            <div class="inline-alert-footer">
+                <button class="ia-btn ia-btn-ghost" onclick="closeInlineAlert('bulkDeleteAlert')"><i
+                        class="fas fa-xmark"></i> Hủy</button>
+                <button class="ia-btn ia-btn-danger" id="bulkDeleteConfirmBtn"><i class="fas fa-trash"></i> Xóa vĩnh
+                    viễn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Config script -->
+    <script>
+        window.DASHBOARD_CONFIG = {
+            getSessionUrlBase: "{{ url_for('ai.get_session', session_id=0) }}".replace('/0', ''),
+            exportReportUrl: "{{ url_for('ai.export_report') }}",
+            exportExcelUrl: "{{ url_for('ai.export_excel') }}",
+            generateReportUrl: "{{ url_for('ai.generate_report') }}",
+            askUrl: "{{ url_for('ai.ask') }}",
+            historyUrl: "{{ url_for('ai.history') }}",
+            currentSessionId: "{{ session.get('current_session_id', '') }}",
+            currentFileId: "{{ session.get('current_file_id', '') }}"
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theme-toggle.js') }}?v=1.0"></script>
+    <!-- Bootstrap JS (local) -->
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+
+</html>

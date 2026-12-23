@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Phản hồi — AI Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS (local) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/impeccable-theme.css') }}?v=2.1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_feedbacks.css') }}?v=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-shell">
+    <aside class="app-sidebar" aria-label="Điều hướng quản trị">
+        <div class="sb-brand">
+            <div class="sb-mark"><i class="fas fa-brain"></i></div>
+            <div class="sb-brand-text">
+                <strong>Bảng quản trị</strong>
+                <span>AI Agent</span>
+            </div>
+        </div>
+        <nav class="sb-nav">
+            <a href="/admin/dashboard" class="nav-item"><i class="fas fa-users"></i> Người dùng</a>
+            <a href="/admin/dashboard" class="nav-item"><i class="fas fa-chart-line"></i> Phân tích AI</a>
+            <a href="/admin/dashboard" class="nav-item"><i class="fas fa-database"></i> Dữ liệu</a>
+            <a href="/admin/dashboard" class="nav-item"><i class="fas fa-comments"></i> Phiên phân tích</a>
+            <a href="/admin/feedbacks" class="nav-item active">
+                <i class="fas fa-star"></i> Phản hồi
+                {% if stats.new_count > 0 %}
+                <span style="margin-left:auto;background:var(--danger);color:#fff;border-radius:10px;padding:2px 7px;font-size:.72rem;">{{ stats.new_count }}</span>
+                {% endif %}
+            </a>
+            <a href="/admin/settings" class="nav-item"><i class="fas fa-sliders"></i> Cấu hình AI</a>
+        </nav>
+        <div class="sb-footer">
+            <a href="{{ url_for('ai.dashboard') }}" class="back-btn"><i class="fas fa-arrow-left"></i> Về Dashboard</a>
+        </div>
+    </aside>
+
+    <main class="app-main">
+        <div class="main-inner">
+            <header class="main-header">
+                <h1><i class="fas fa-star"></i> Quản lý Phản hồi Người dùng</h1>
+                <p>Xem và xử lý các đánh giá trải nghiệm để cải thiện mô hình AI</p>
+            </header>
+
+            <!-- KPI Strip -->
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-icon ki-purple"><i class="fas fa-comment-dots"></i></div>
+                    <div><div class="kpi-val">{{ stats.total }}</div><div class="kpi-lbl">Tổng phản hồi</div></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon ki-amber"><i class="fas fa-star"></i></div>
+                    <div><div class="kpi-val">{{ stats.avg_rating }}<span style="font-size:1rem;font-weight:500;color:var(--muted)">/5</span></div><div class="kpi-lbl">Điểm trung bình</div></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon ki-danger"><i class="fas fa-bell"></i></div>
+                    <div><div class="kpi-val">{{ stats.new_count }}</div><div class="kpi-lbl">Chưa xem</div></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon ki-brand"><i class="fas fa-check-circle"></i></div>
+                    <div><div class="kpi-val">{{ stats.total - stats.new_count }}</div><div class="kpi-lbl">Đã xử lý</div></div>
+                </div>
+            </div>
+
+            {% if stats.total > 0 %}
+            <div class="charts-grid">
+                <div class="chart-panel">
+                    <h3><i class="fas fa-chart-bar"></i> Phân bố đánh giá sao</h3>
+                    <div class="rating-bars">
+                        {% for star in [5,4,3,2,1] %}
+                        {% set count = stats.by_rating.get(star, 0) %}
+                        {% set pct = (count / stats.total * 100) if stats.total > 0 else 0 %}
+                        <div class="rating-row">
+                            <span class="lbl">{{ star }}⭐</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:{{ pct|round(1) }}%"></div></div>
+                            <span class="bar-cnt">{{ count }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3><i class="fas fa-tag"></i> Theo danh mục</h3>
+                    <canvas id="categoryChart" height="200"></canvas>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Filter -->
+            <div class="filter-bar">
+                <span class="filter-lbl">Lọc:</span>
+                <a href="/admin/feedbacks" class="filter-btn {% if not current_filter %}act{% endif %}">Tất cả</a>
+                <a href="/admin/feedbacks?status=Moi" class="filter-btn {% if current_filter=='Moi' %}act act-danger{% endif %}">
+                    <i class="fas fa-circle" style="font-size:.45rem"></i> Mới
+                </a>
+                <a href="/admin/feedbacks?status=DaXem" class="filter-btn {% if current_filter=='DaXem' %}act{% endif %}">Đã xem</a>
+                <a href="/admin/feedbacks?status=DaXuLy" class="filter-btn {% if current_filter=='DaXuLy' %}act{% endif %}">Đã xử lý</a>
+            </div>
+
+            <!-- Table -->
+            <div class="table-card">
+                <div class="table-card-hdr">
+                    <div><i class="fas fa-comment-dots"></i>Danh sách phản hồi</div>
+                    <span style="font-size:.82rem;color:var(--muted)">{{ feedbacks|length }} phản hồi</span>
+                </div>
+                {% if feedbacks %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Người dùng</th>
+                            <th>Đánh giá</th>
+                            <th>Danh mục</th>
+                            <th>Nhận xét</th>
+                            <th>Trạng thái</th>
+                            <th>Thời gian</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for fb in feedbacks %}
+                        <tr id="row-{{ fb[0] }}">
+                            <td style="color:var(--muted)">#{{ fb[0] }}</td>
+                            <td>
+                                <div style="font-weight:700;font-size:.87rem">{{ fb[1] }}</div>
+                                <div style="font-size:.75rem;color:var(--muted)">{{ fb[2] }}</div>
+                            </td>
+                            <td>
+                                <div class="star-row">
+                                    {% for i in range(5) %}
+                                    {% if i < fb[3] %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star" style="color:var(--border-dark)"></i>{% endif %}
+                                    {% endfor %}
+                                </div>
+                                <div style="font-size:.72rem;color:var(--muted);margin-top:2px">{{ fb[3] }}/5 sao</div>
+                            </td>
+                            <td><span class="badge b-cat">{{ fb[4] }}</span></td>
+                            <td class="comment-cell">
+                                <div class="comment-text">{{ fb[5] or '(Không có nhận xét)' }}</div>
+                                {% if fb[7] %}
+                                <div style="margin-top:5px;font-size:.72rem;color:var(--aa)"><i class="fas fa-pen-to-square"></i> {{ fb[7] }}</div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if fb[6] == 'Moi' %}<span class="badge b-new"><i class="fas fa-circle" style="font-size:.45rem"></i> Mới</span>
+                                {% elif fb[6] == 'DaXem' %}<span class="badge b-seen"><i class="fas fa-eye"></i> Đã xem</span>
+                                {% else %}<span class="badge b-done"><i class="fas fa-check"></i> Đã xử lý</span>{% endif %}
+                            </td>
+                            <td style="white-space:nowrap;font-size:.78rem;color:var(--muted)">{{ fb[8].strftime('%H:%M %d/%m/%Y') if fb[8] else 'N/A' }}</td>
+                            <td style="display:flex;gap:6px;flex-wrap:wrap">
+                                <button onclick="openUpdateModal({{ fb[0] }}, '{{ fb[6] }}', `{{ fb[7] or '' }}`)" class="btn-sm btn-view"><i class="fas fa-pen"></i> Xử lý</button>
+                                <button onclick="deleteFeedback({{ fb[0] }}, this)" class="btn-sm btn-del"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-comment-slash"></i>
+                    <p>Chưa có phản hồi nào{% if current_filter %} với trạng thái này{% endif %}.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="updateModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-pen-to-square" style="color:var(--aa);margin-right:8px"></i>Xử lý phản hồi</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="currentFeedbackId">
+                <div class="form-group">
+                    <label>Cập nhật trạng thái</label>
+                    <select id="statusSelect">
+                        <option value="DaXem">👁️ Đã xem</option>
+                        <option value="DaXuLy">✅ Đã xử lý</option>
+                        <option value="Moi">🔴 Đánh dấu lại là Mới</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ghi chú xử lý (tuỳ chọn)</label>
+                    <textarea id="adminNoteInput" rows="3" placeholder="Nhập ghi chú về cách xử lý / cải thiện mô hình AI..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">Hủy</button>
+                <button class="btn-save" onclick="saveUpdate()"><i class="fas fa-floppy-disk"></i> Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.FEEDBACK_CONFIG = {
+            showChart: {{ (stats.total > 0 and stats.by_category) | tojson }},
+            byCategoryLabels: {{ stats.by_category.keys() | list | tojson if stats.by_category else [] }},
+            byCategoryValues: {{ stats.by_category.values() | list | tojson if stats.by_category else [] }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/admin_feedbacks.js') }}?v=1.0"></script>
+    <script src="{{ url_for('static', filename='js/theme-toggle.js') }}?v=1.0"></script>
+    <!-- Bootstrap JS (local) -->
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>
